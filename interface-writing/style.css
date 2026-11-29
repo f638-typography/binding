@@ -14,3 +14,14 @@
 	&.bullshit::before { content: "Cut the bullshit."; }
 	&.change::before { content: "The text can change."; }
 }
+
+
+.sign {
+	.a {
+		transform: scale(1);
+	}
+	.b {
+		transform: scale(0);
+		opacity: 0;
+	}
+}

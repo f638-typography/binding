@@ -80,6 +80,7 @@ body {
 
 /* using padding instead of margin to make lines overflow */
 body > header,
+.binding,
 main,
 body > footer {
 	padding-inline: var(--width-side);
@@ -316,6 +317,9 @@ aside {
 	https://typography-interaction-2627.github.io/topic/advanced-css/#multiple-transitions
 
 	The actual transition effects sit under the style.css
+
+	https://www.reddit.com/r/framer/comments/1ck9292/how_to_automatically_convert_svgs_and_text_to/
+	https://developer.mozilla.org/ko/docs/Web/CSS/Reference/Properties/mix-blend-mode
 */
 
 .sign {
@@ -323,10 +327,12 @@ aside {
 	inset-block-start: var(--size-xl);
 	inset-inline-end: var(--width-side);
 	inline-size: min(33vw, 16rem);
+	mix-blend-mode: difference;
 	overflow: hidden;
 	transition: border-radius 0.3s ease;
 
 	rect {
+		fill: white; /* Adding fill white to "reverse" the blende mode from difference*/
 		transition: transform 0.3s ease, opacity 0.3s ease;
 	}
 }

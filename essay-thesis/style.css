@@ -14,3 +14,13 @@ section p {
 	&.window::before { content: "Make it your window."; }
 	&.let-go::before { content: "Just let them go."; }
 }
+
+
+.sign {
+	.a {
+		transform: translateY(-33%) scaleY(0.33);
+	}
+	.b {
+		transform: translateY(33%) scaleY(0.33);
+	}
+}

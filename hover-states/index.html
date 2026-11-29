@@ -15,32 +15,36 @@
 	<!-- Original: https://linedandunlined.com/archive/hover-states/ -->
 
 	<body id="top">
+		<svg class="sign" viewBox="-50 -50 100 100" aria-hidden="true">
+			<rect class="a" x="-50" y="-50" width="100" height="100" />
+			<rect class="b" x="-50" y="-50" width="100" height="100" />
+		</svg>
 		<!--
 			Adding <nav> to link our four pages, inside the <header>
 			aria-current etc. as per interface-writing commment above <body>
 		-->
 		<header>
-			<nav class="binding" aria-label="Binding">
-				<ul>
-					<li><a href="../index.html">Binding</a></li>
-					<li>
-						<a href="../interface-writing/index.html"
-							>Interface Writing</a
-						>
-					</li>
-					<li>
-						<a href="../hover-states/index.html" aria-current="page"
-							>Hover States</a
-						>
-					</li>
-					<li>
-						<a href="../essay-thesis/index.html">Essay/Thesis</a>
-					</li>
-				</ul>
-			</nav>
 			<p><time datetime="2013">2013</time>, Writing</p>
 			<h1 id="title">Hover States</h1>
 		</header>
+		<nav class="binding" aria-label="Binding">
+			<ul>
+				<li><a href="../index.html">Binding</a></li>
+				<li>
+					<a href="../interface-writing/index.html"
+						>Interface Writing</a
+					>
+				</li>
+				<li>
+					<a href="../hover-states/index.html" aria-current="page"
+						>Hover States</a
+					>
+				</li>
+				<li>
+					<a href="../essay-thesis/index.html">Essay/Thesis</a>
+				</li>
+			</ul>
+		</nav>
 		<main>
 			<article class="limit grid">
 				<!--

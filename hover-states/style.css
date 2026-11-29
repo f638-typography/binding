@@ -11,3 +11,15 @@
 	&.vivid::before { content: "The invisible made vivid."; }
 	&.forever::before { content: "You can never hover forever."; }
 }
+
+
+.sign {
+	border-radius: 50%;
+	.a {
+		transform: scale(1);
+	}
+	.b {
+		transform: scale(0);
+		opacity: 0;
+	}
+}
