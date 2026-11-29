@@ -310,3 +310,23 @@ aside {
 	margin-block-start: calc(var(--size-title) * 2);
 	border-block-start: var(--line-md) var(--line-style) var(--color-accent);
 }
+
+/*
+	Multiple transitions
+	https://typography-interaction-2627.github.io/topic/advanced-css/#multiple-transitions
+
+	The actual transition effects sit under the style.css
+*/
+
+.sign {
+	position: absolute;
+	inset-block-start: var(--size-xl);
+	inset-inline-end: var(--width-side);
+	inline-size: min(33vw, 16rem);
+	overflow: hidden;
+	transition: border-radius 0.3s ease;
+
+	rect {
+		transition: transform 0.3s ease, opacity 0.3s ease;
+	}
+}

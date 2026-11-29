@@ -36,3 +36,49 @@ main li {
 		font-size: var(--size-sm);
 	}
 }
+
+/*
+	Transform examples
+	We have two Squares that overlay so for the two dashes we also translate them
+	and we create the + by changing the x and y for square a and b respectively
+	https://typography-interaction-2627.github.io/topic/advanced-css/#okay-what-do-they-do
+*/
+
+.sign {
+	.a {
+		transform: scaleX(0.33);
+	}
+	.b {
+		transform: scaleY(0.33);
+	}
+}
+
+body:has(.interface-writing:hover) .sign {
+	.a {
+		transform: scale(1);
+	}
+	.b {
+		transform: scale(0);
+		opacity: 0;
+	}
+}
+
+body:has(.hover-states:hover) .sign {
+	border-radius: 50%;
+	.a {
+		transform: scale(1);
+	}
+	.b {
+		transform: scale(0);
+		opacity: 0;
+	}
+}
+
+body:has(.essay-thesis:hover) .sign {
+	.a {
+		transform: translateY(-33%) scaleY(0.33);
+	}
+	.b {
+		transform: translateY(33%) scaleY(0.33);
+	}
+}
