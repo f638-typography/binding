@@ -320,19 +320,54 @@ aside {
 
 	https://www.reddit.com/r/framer/comments/1ck9292/how_to_automatically_convert_svgs_and_text_to/
 	https://developer.mozilla.org/ko/docs/Web/CSS/Reference/Properties/mix-blend-mode
+	https://typography-interaction-2627.github.io/topic/advanced-css/#keyframes
+
+	calc_move_down = viewport - size_cube - (gap_top + gap_bottom or same as *2)
+*/
+
+@keyframes svg-transform {
+	0% {
+		transform: translate(0, 0) scale(1);
+	}
+	5% {
+		transform: translate(33%, calc(100vh - var(--sign-size) - var(--size-xl) * 2)) scale(0.33);
+	}
+	95% {
+		transform: translate(33%, calc(100vh - var(--sign-size) - var(--size-xl) * 2)) scale(0.33);
+	}
+	100% {
+		transform: translate(0, calc(100vh - var(--sign-size) - var(--size-xl) * 2)) scale(1);
+	}
+}
+
+/*
+	Direction of the transform: transform-origin
+	https://cssreference.io/property/transform-origin/
 */
 
 .sign {
-	position: absolute;
+	--sign-size: min(33vw, 16rem);
+	position: fixed;
 	inset-block-start: var(--size-xl);
 	inset-inline-end: var(--width-side);
-	inline-size: min(33vw, 16rem);
+	inline-size: var(--sign-size);
 	mix-blend-mode: difference;
 	overflow: hidden;
-	transition: border-radius 0.3s ease;
+	transition: transform 0.3s ease, border-radius 0.3s ease;
+	transform-origin: bottom ;
+	animation: svg-transform linear both;
+    animation-timeline: scroll();
 
 	rect {
 		fill: white; /* Adding fill white to "reverse" the blende mode from difference*/
 		transition: transform 0.3s ease, opacity 0.3s ease;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sign,
+	.sign rect {
+		transition: none;
+		animation: none;
 	}
 }
