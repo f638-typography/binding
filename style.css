@@ -44,7 +44,7 @@ main li {
 	https://typography-interaction-2627.github.io/topic/advanced-css/#okay-what-do-they-do
 */
 
-.sign {
+.svg {
 	.a {
 		transform: scaleX(0.33);
 	}
@@ -53,7 +53,7 @@ main li {
 	}
 }
 
-body:has(.interface-writing:hover) .sign {
+body:has(.interface-writing:hover) .svg {
 	.a {
 		transform: scale(1);
 	}
@@ -63,7 +63,7 @@ body:has(.interface-writing:hover) .sign {
 	}
 }
 
-body:has(.hover-states:hover) .sign {
+body:has(.hover-states:hover) .svg {
 	border-radius: 50%;
 	.a {
 		transform: scale(1);
@@ -74,7 +74,7 @@ body:has(.hover-states:hover) .sign {
 	}
 }
 
-body:has(.essay-thesis:hover) .sign {
+body:has(.essay-thesis:hover) .svg {
 	.a {
 		transform: translateY(-33%) scaleY(0.33);
 	}

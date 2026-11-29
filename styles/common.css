@@ -329,14 +329,11 @@ aside {
 	0% {
 		transform: translate(0, 0) scale(1);
 	}
-	5% {
-		transform: translate(33%, calc(100vh - var(--sign-size) - var(--size-xl) * 2)) scale(0.33);
-	}
-	95% {
-		transform: translate(33%, calc(100vh - var(--sign-size) - var(--size-xl) * 2)) scale(0.33);
+	5%, 95% {
+		transform: translate(33%, calc(100vh - var(--svg-size) - var(--size-xl) * 2)) scale(0.33);
 	}
 	100% {
-		transform: translate(0, calc(100vh - var(--sign-size) - var(--size-xl) * 2)) scale(1);
+		transform: translate(0, calc(100vh - var(--svg-size) - var(--size-xl) * 2)) scale(1);
 	}
 }
 
@@ -345,12 +342,12 @@ aside {
 	https://cssreference.io/property/transform-origin/
 */
 
-.sign {
-	--sign-size: min(33vw, 16rem);
+.svg {
+	--svg-size: min(33vw, 16rem);
 	position: fixed;
 	inset-block-start: var(--size-xl);
 	inset-inline-end: var(--width-side);
-	inline-size: var(--sign-size);
+	inline-size: var(--svg-size);
 	mix-blend-mode: difference;
 	overflow: hidden;
 	transition: transform 0.3s ease, border-radius 0.3s ease;
@@ -365,8 +362,8 @@ aside {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.sign,
-	.sign rect {
+	.svg,
+	.svg rect {
 		transition: none;
 		animation: none;
 	}
