@@ -2,3 +2,15 @@
 :root {
 	--line-style: solid;
 }
+
+
+.highlight {
+	&.rules::before { content: "Rules and dead-ends."; }
+	&.bored::before { content: "Why are you bored?"; }
+	&.sense::before { content: "Want it to make sense."; }
+	&.form::before { content: "Every form is a question."; }
+	&.one-sided::before { content: "It can’t be one-sided."; }
+	&.dead-ends::before { content: "Watch out for dead-ends."; }
+	&.bullshit::before { content: "Cut the bullshit."; }
+	&.change::before { content: "The text can change."; }
+}

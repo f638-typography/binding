@@ -2,3 +2,12 @@
 :root {
 	--line-style: dashed;
 }
+
+
+.highlight {
+	&.peek-a-boo::before { content: "A game of peek-a-boo."; }
+	&.hesitate::before { content: "To hesitate. To reconsider."; }
+	&.touchscreen::before { content: "The touchscreen is in the dark."; }
+	&.vivid::before { content: "The invisible made vivid."; }
+	&.forever::before { content: "You can never hover forever."; }
+}

@@ -3,15 +3,17 @@
 	https://nikitahl.com/how-to-include-font-in-css
 */
 
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Nova+Mono&display=swap");
 
 /*
 	- IBM Plex Mono, regular and bold, both with their italic
 */
 
 :root {
-	--font-text: "IBM Plex Mono", monospace;
+	--font-text: "IBM Plex Sans", sans-serif;
 	--font-header: var(--font-text);
+	--font-mono: "IBM Plex Mono", monospace;
+	--font-highlight: "Nova Mono", monospace;
 
 	/* only black and white */
 	--color-bg: white;
@@ -106,6 +108,8 @@ body > footer {
 }
 
 body > header {
+	min-block-size: 21.5rem;
+	align-content: space-between;
 	padding-block: var(--size-xl) var(--size-title);
 	border-block-end: var(--line-md) var(--line-style) var(--color-accent);
 }
@@ -160,7 +164,7 @@ footer .author {
 
 /* the same room at the top and at the end */
 h1 {
-	margin-block-start: var(--size-title);
+	margin-block-start: var(--size-xl);
 }
 
 footer .author {
@@ -200,6 +204,11 @@ a {
 	text-decoration-style: var(--line-style);
 	text-decoration-thickness: var(--line-sm);
 	text-underline-offset: 0.25em; /* move line down to sit below */
+
+	&:focus-visible {
+		outline: var(--line-sm) var(--line-style) var(--color-accent);
+		outline-offset: 0.2em;
+	}
 }
 
 strong {
@@ -246,6 +255,18 @@ figure {
 	}
 }
 
+.highlight::before {
+	display: block;
+	font-family: var(--font-highlight);
+	font-size: var(--size-xl);
+	text-wrap: balance;
+	text-align: end;
+	inline-size: min(80%, 24rem);
+	padding: var(--size-lg);
+	margin: var(--size-xl) 0 var(--size-xl) auto;
+	border: var(--line-md) var(--line-style) var(--color-accent);
+}
+
 /* what a linked picture shows */
 .example {
 	padding-inline-start: 2ch;
@@ -268,8 +289,7 @@ article ol {
 	list-style-type: "? ";
 }
 
-.binding ul,
-article nav ul {
+.binding ul {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0 2ch;

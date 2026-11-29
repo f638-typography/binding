@@ -7,3 +7,10 @@
 section p {
 	margin-block-end: 0;
 }
+
+
+.highlight {
+	&.listen::before { content: "Truly listen."; }
+	&.window::before { content: "Make it your window."; }
+	&.let-go::before { content: "Just let them go."; }
+}
