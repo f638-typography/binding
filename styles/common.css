@@ -275,11 +275,6 @@ article nav ul {
 	gap: 0 2ch;
 }
 
-article nav ul {
-	list-style: none;
-	padding-inline-start: 0;
-}
-
 /* a line between two parts of a text */
 hr {
 	border-block-start: var(--line-sm) var(--line-style) var(--color-accent);
