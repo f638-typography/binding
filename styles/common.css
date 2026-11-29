@@ -10,6 +10,9 @@
 */
 
 :root {
+
+	--svg-size: min(33vw, 16rem);
+
 	--font-text: "IBM Plex Sans", sans-serif;
 	--font-header: var(--font-text);
 	--font-mono: "IBM Plex Mono", monospace;
@@ -338,12 +341,36 @@ aside {
 }
 
 /*
+	https://typography-interaction-2627.github.io/topic/advanced-css/#scroll-driven-animations
+	https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-range
+
+	entry + margin_svg = start
+	contain margin_svg + height_svg_scaled = end
+*/
+
+@keyframes scroll-svg {
+	0% {
+		background-color: var(--color-bg);
+		color: var(--color-text);
+	}
+	100% {
+		background-color: var(--color-text);
+		color: var(--color-bg);
+	}
+}
+
+.highlight::before {
+	animation: scroll-svg linear both;
+	animation-timeline: view();
+	animation-range: entry var(--size-xl) contain calc(var(--size-xl) + var(--svg-size) * 0.33);
+}
+
+/*
 	Direction of the transform: transform-origin
 	https://cssreference.io/property/transform-origin/
 */
 
 .svg {
-	--svg-size: min(33vw, 16rem);
 	position: fixed;
 	inset-block-start: var(--size-xl);
 	inset-inline-end: var(--width-side);
