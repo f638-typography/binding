@@ -14,26 +14,69 @@
 	--line-style: double;
 }
 
-/* the lines go from one side of the window to the other */
 main {
-	padding: 0;
+	padding-inline: var(--width-side);
+	padding-block: var(--size-xl) calc(var(--size-title) * 1.5);
 }
 
-main li {
-	padding-block: var(--size-xl);
-	padding-inline: var(--width-side);
-	border-block-end: var(--line-md) var(--line-style) var(--color-accent);
+main ul {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: var(--size-md);
+	margin-block-end: 0;
+}
 
-	/* as big as the title of its page */
+
+/*
+	min-block-size
+	https://typography-interaction-2627.github.io/topic/box-model/#constrained-by-min-max-
+*/
+main li {
+	border-block-start: var(--line-md) var(--line-style) var(--color-accent);
+
 	a {
-		font-size: min(var(--size-title), 10vw);
-		line-height: 1.1;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		block-size: 100%;
+		min-block-size: 9rem;
+		padding: var(--size-md) 0.5rem;
 		text-decoration: none;
+		transition: background-color 0.2s ease;
+
+		&:hover {
+			background-color: #f4f4f4;
+		}
+	}
+
+	.title {
+		font-size: var(--size-xl);
+		font-weight: var(--weight-lg);
+		line-height: 1.15;
 	}
 
 	p {
-		margin-block-end: 0;
+		font-family: var(--font-mono);
 		font-size: var(--size-sm);
+		margin-block: var(--size-md) 0;
+	}
+}
+
+@media (width < 42rem) {
+	main ul {
+		grid-template-columns: 1fr;
+		gap: var(--size-md);
+	}
+
+	main li {
+		a {
+			min-block-size: auto;
+			padding: var(--size-sm) 0.5rem var(--size-md);
+		}
+
+		p {
+			margin-block-start: 0.35rem;
+		}
 	}
 }
 
