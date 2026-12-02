@@ -131,14 +131,55 @@ body > footer {
 	a[title] or e.g. a[href="https://example.org"]
 */
 .binding {
-	font-size: var(--size-sm);
+	padding-block: var(--size-xl) 0;
 
-	a {
-		text-decoration: none;
+	ul {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: var(--size-md);
+		margin-block-end: 0;
+		font-size: var(--size-sm);
 	}
 
-	a[aria-current="page"] {
-		font-weight: var(--weight-lg);
+	li {
+		border-block-start: var(--line-md) var(--line-style) var(--color-accent);
+	}
+
+	/* https://typography-interaction-2627.github.io/topic/box-model/#border */
+	&:first-child {
+		border-block-start: var(--line-sm) solid var(--color-accent);
+
+		a {
+			padding-block-start: calc(var(--size-sm) + var(--line-md) - var(--line-sm));
+		}
+	}
+
+	.interface-writing { --line-style: solid; }
+	.hover-states { --line-style: dashed; }
+	.essay-thesis { --line-style: double; }
+
+	a {
+		display: block;
+		block-size: 100%;
+		padding: var(--size-sm) 0.5rem;
+		text-decoration: none;
+		transition: background-color 0.2s ease;
+
+		&:hover {
+			background-color: #f4f4f4;
+		}
+
+		&[aria-current="page"] {
+			background-color: #e6e6e6;
+			font-weight: var(--weight-lg);
+		}
+	}
+}
+
+@media (width < 40rem) {
+	.binding ul {
+		grid-template-columns: repeat(2, 1fr);
+		gap: var(--size-sm) var(--size-md);
 	}
 }
 
@@ -291,12 +332,6 @@ article ol {
 
 .questions {
 	list-style-type: "? ";
-}
-
-.binding ul {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0 2ch;
 }
 
 /* a line between two parts of a text */
