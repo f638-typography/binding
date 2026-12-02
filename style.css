@@ -23,7 +23,7 @@ main ul {
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
 	gap: var(--size-md);
-	margin-block-end: 0;
+	margin-block-end: var(--size-title);
 }
 
 
@@ -62,10 +62,20 @@ main li {
 	}
 }
 
+.colophon {
+	padding-block-start: var(--size-lg);
+	border-block-start: var(--line-sm) solid var(--color-accent);
+
+	p:last-child {
+		margin-block-end: 0;
+	}
+}
+
 @media (width < 42rem) {
 	main ul {
 		grid-template-columns: 1fr;
 		gap: var(--size-md);
+		margin-block-end: var(--size-xl);
 	}
 
 	main li {
