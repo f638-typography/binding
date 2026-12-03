@@ -224,13 +224,28 @@ h1 {
 	margin-block-start: var(--size-xl);
 }
 
+/*
+	flex-basis example - child takes up 100% of parent
+	https://typography-interaction-2627.github.io/topic/flexbox/#flex-basis
+*/
+
 footer .author {
+	margin-block-end: var(--size-sm);
+}
+
+footer .bio {
+	flex-basis: 100%;
+	padding-inline-end: calc(var(--svg-size) + var(--size-xl));
 	margin-block-end: var(--size-title);
 }
 
 @media (width < 42rem) {
 	:root {
 		--svg-scale: 0.67;
+	}
+
+	footer .bio {
+		padding-inline-end: 0;
 	}
 }
 
