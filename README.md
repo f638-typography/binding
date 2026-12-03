@@ -1,12 +1,50 @@
-<!--
-This file provides context/instruction for your repository! They are written in Markdown (.md), for simple formatting:
-https://www.markdownguide.org/cheat-sheet/
--->
+# A Good Start
 
-# Project 3: *Binding*
+Every word we write shapes how users interact with our product. Thinking carefully about our users is what turns an interface from a cold instruction into an honest exchange. *A Good Start* brings together three essays on how to design that dialogue with our readers. Nicole Fenton examines the words we put inside an interface, Rob Giampietro the pause of hovering before a click, and Chappell Ellison writing as an honest talk with a friend.
 
-Demo/template for our [third projects](https://typography-interaction-2627.github.io/project/3/).
+## Texts
 
-> **Students will now create a “book,” assembling a collection of texts from their previous work into a cohesive whole—responding via their curation/selections, in writing, and with their design itself.**
->
-> The goal of this project is to apply the skills you have now developed across *multiple* web pages—creating your first *website*. This “book” will include a homepage (its cover), navigation (table of contents), individual pages for each text (chapters), and your introduction (a colophon). It will house your texts and allow a reader to move between them all. The final website will be responsive for screen ~~and print~~ layouts across all its pages.
+Each essay uses the same layout and type, with its own line style and shape based on the `+` binding sign:
+
+- [Interface Writing: Code for Humans](interface-writing/index.html), Nicole Fenton (2014): solid line, square (interface)
+- [Hover States](hover-states/index.html), Rob Giampietro (2013): dotted line, circle (Hover)
+- [If You Are Writing an Essay or a Thesis](essay-thesis/index.html), Chappell Ellison (2016): double line (Essay)
+
+## Structure
+
+Built with HTML and CSS:
+
+- `index.html`: homepage cover, navigation, and colophon
+- `favicon.svg`: `+` binding icon with the site colors
+- `styles/reset.css`: base CSS reset
+- `styles/common.css`: shared variables, typography, layout, and animations
+- `style.css`: homepage layout and hover states
+
+- `interface-writing/`: essay HTML and CSS
+- `hover-states/`: essay HTML and CSS
+- `essay-thesis/`: essay HTML and CSS
+
+
+Stylesheets load in this order: `reset`, `common`, and `style`.
+
+## Fonts
+
+Loaded from Google Fonts in `styles/common.css` (regular 400 and bold 700, plus italic):
+
+- IBM Plex Sans: body text, headings, navigation and highlights
+- IBM Plex Mono: code, definitions, quotes, captions and lists
+
+Text sizes scale from `--size-md` (`1.1rem`) with a `1.25` ratio, with a `62ch` line width  one mobile breakpoint at `42rem`.
+
+## Colors
+
+Defined as variables in `styles/common.css`:
+
+- `#fefefe` (`--color-bg`): background and inverted text
+- `#1a1a1a` (`--color-text`, `--color-accent`): text, lines and dark blocks
+- `#e6e6e6` (`--color-tint`): hover background, card highlight and bg `.questions`
+- `#d4d4d4` (`--color-active`): current page in the navigation
+
+## Favicon
+
+`favicon.svg` mirrors the `+` binding sign and brings together all colors from the palette to remind the reader of main theme through this binding: "A good place to start".
