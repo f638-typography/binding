@@ -304,6 +304,12 @@ dfn {
 	font-style: italic;
 }
 
+dfn,
+q {
+	font-family: var(--font-mono);
+	font-size: 0.9em;
+}
+
 /*
 	the dotted line tells that pointing at the short form shows the long one
 	cursor - help as style default
@@ -323,7 +329,12 @@ time {
 
 /* the sentence that leads into a quote stays close to it */
 figure {
+	margin-block: var(--size-xl);
+
 	figcaption p {
+		font-family: var(--font-mono);
+		font-size: var(--size-sm);
+		font-weight: var(--weight-lg);
 		margin-block-end: var(--size-sm);
 	}
 
@@ -387,13 +398,44 @@ figure {
 }
 
 /* what a linked picture shows */
+blockquote,
 .example {
 	padding-inline-start: 2ch;
-	border-inline-start: var(--line-sm) var(--line-style) var(--color-accent);
+	border-inline-start: var(--line-md) var(--line-style) var(--color-accent);
+}
+
+blockquote q {
+	font-family: inherit;
+	font-size: inherit;
 }
 
 /* lists the way they are typed: a dash or a number, starting where the text starts */
-article ul,
+code {
+	font-family: var(--font-mono);
+	font-weight: var(--weight-lg);
+	padding: 0.1em 0.3em;
+	border: var(--line-sm) var(--line-style) var(--color-accent);
+}
+
+article ul:not(.questions) {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 0 var(--size-xl);
+	padding-inline-start: 0;
+	list-style: none;
+
+	li {
+		font-family: var(--font-mono);
+		font-size: var(--size-sm);
+		padding-block: calc(var(--size-sm) / 2);
+		border-block-start: var(--line-sm) var(--line-style) var(--color-accent);
+	}
+
+	@media (width < 42rem) {
+		grid-template-columns: 1fr;
+	}
+}
+
 aside ul {
 	list-style-type: "– ";
 	padding-inline-start: 2ch;
@@ -406,16 +448,12 @@ article ol {
 
 .questions {
 	list-style-type: "? ";
+	padding-inline-start: 2ch;
 }
 
 /* a line between two parts of a text */
 hr {
 	border-block-start: var(--line-sm) var(--line-style) var(--color-accent);
-}
-
-blockquote {
-	padding-inline-start: 2ch;
-	border-inline-start: var(--line-md) var(--line-style) var(--color-accent);
 }
 
 /* what follows the text is set apart by a line and by white space */
