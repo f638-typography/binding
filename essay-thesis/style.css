@@ -34,3 +34,35 @@ section p {
 		transform: translateY(33%) scaleY(0.33);
 	}
 }
+
+section + section {
+	margin-block-start: var(--size-xl);
+	padding-block-start: var(--size-xl);
+	border-block-start: var(--line-md) var(--line-style) var(--color-accent);
+}
+
+section h2 {
+	margin-block: 0 var(--size-md);
+}
+
+section.inverted,
+section.framed {
+	padding: var(--size-xl);
+	margin-block: var(--size-xl);
+}
+
+section.inverted {
+	background-color: var(--color-text);
+	color: var(--color-bg);
+	border: var(--line-lg) var(--line-style) var(--color-bg);
+}
+
+section.framed {
+	border: var(--line-lg) var(--line-style) var(--color-accent);
+}
+
+section.inverted + section,
+section.framed + section {
+	border-block-start: none;
+	padding-block-start: 0;
+}

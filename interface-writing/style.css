@@ -25,3 +25,29 @@
 		opacity: 0;
 	}
 }
+
+article > header {
+	font-family: var(--font-mono);
+	font-size: var(--size-sm);
+	padding-block-end: var(--size-lg);
+	margin-block-end: var(--size-xl);
+	border-block-end: var(--line-sm) var(--line-style) var(--color-accent);
+
+	p {
+		margin-block-end: 0;
+	}
+}
+
+ol li + li {
+	margin-block-start: calc(var(--size-xs) * 0.5);
+}
+
+.questions {
+	background-color: var(--color-tint);
+	padding: var(--size-lg) var(--size-lg) var(--size-lg) 3.5ch;
+	border-inline-start: var(--line-md) var(--line-style) var(--color-accent);
+
+	li + li {
+		margin-block-start: calc(var(--size-xs) * 0.5);
+	}
+}
