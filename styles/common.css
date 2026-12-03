@@ -333,16 +333,57 @@ figure {
 	}
 }
 
-.highlight::before {
-	display: block;
-	font-family: var(--font-mono);
-	font-size: var(--size-xl);
-	text-wrap: balance;
-	text-align: end;
-	inline-size: min(80%, 24rem);
-	padding: var(--size-lg);
-	margin: var(--size-xl) 0 var(--size-xl) auto;
+.highlight {
+	display: grid;
+	grid-template-columns: var(--size-title) 1fr;
+	margin-block: var(--size-xl);
+	margin-inline-start: 45%;
 	border: var(--line-md) var(--line-style) var(--color-accent);
+
+	&::before,
+	svg,
+	rect {
+		animation-timing-function: linear;
+		animation-fill-mode: both;
+		animation-timeline: view();
+		animation-range: entry var(--svg-dock-bottom) cover 50%;
+	}
+
+	&::before {
+		font-weight: var(--weight-lg);
+		font-size: var(--size-xl);
+		line-height: 1.1;
+		text-transform: uppercase;
+		text-wrap: balance;
+		padding: var(--size-md) var(--size-lg);
+		border-inline-start: var(--line-md) var(--line-style) var(--color-accent);
+		animation-name: scroll-svg;
+	}
+
+	svg {
+		order: -1;
+		margin: auto;
+		inline-size: var(--size-xl);
+		overflow: hidden;
+
+		rect {
+			fill: var(--color-accent);
+		}
+
+		.a {
+			transform: scaleX(0.33);
+			animation-name: svg-a;
+		}
+
+		.b {
+			transform: scaleY(0.33);
+			animation-name: svg-b;
+		}
+	}
+
+	@media (width < 42rem) {
+		margin-inline-start: var(--size-xl);
+	}
 }
 
 /* what a linked picture shows */
@@ -428,10 +469,14 @@ aside {
 	}
 }
 
-.highlight::before {
-	animation: scroll-svg linear both;
-	animation-timeline: view();
-	animation-range: entry var(--svg-dock-bottom) cover 50%;
+@keyframes svg-a {
+	0% { transform: scale(0.33, 1); }
+	100% { transform: scale(1, 1); }
+}
+
+@keyframes svg-b {
+	0% { transform: scale(1, 0.33); opacity: 1; }
+	100% { transform: scale(0, 0); opacity: 0; }
 }
 
 /*
@@ -467,7 +512,9 @@ body:has(footer) .svg {
 
 	.svg,
 	.svg rect,
-	.highlight::before {
+	.highlight::before,
+	.highlight svg,
+	.highlight svg rect {
 		transition: none;
 		animation: none;
 	}
