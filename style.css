@@ -48,9 +48,9 @@ main {
 			block-size: 100%;
 			padding: var(--size-sm) calc(var(--size-sm) / 2) var(--size-md);
 			text-decoration: none;
-			transition: background-color 0.2s ease;
 
-			&:hover {
+			&:hover,
+			&:focus-visible {
 				background-color: var(--color-tint);
 			}
 
@@ -103,7 +103,7 @@ main {
 	}
 }
 
-body:has(.interface-writing:hover) .svg {
+body:has(.interface-writing:hover, .interface-writing :focus-visible) .svg {
 	.a {
 		transform: scale(1);
 	}
@@ -113,7 +113,7 @@ body:has(.interface-writing:hover) .svg {
 	}
 }
 
-body:has(.hover-states:hover) .svg {
+body:has(.hover-states:hover, .hover-states :focus-visible) .svg {
 	border-radius: 50%;
 	.a {
 		transform: scale(1);
@@ -124,7 +124,7 @@ body:has(.hover-states:hover) .svg {
 	}
 }
 
-body:has(.essay-thesis:hover) .svg {
+body:has(.essay-thesis:hover, .essay-thesis :focus-visible) .svg {
 	.a {
 		transform: translateY(-33%) scaleY(0.33);
 	}

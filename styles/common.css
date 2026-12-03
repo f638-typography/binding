@@ -177,7 +177,8 @@ body > footer {
 
 		/* https://typography-interaction-2627.github.io/topic/box-model/#border */
 		&:first-child {
-			border-block-start: var(--line-sm) solid var(--color-accent);
+			--line-style: solid;
+			border-block-start: var(--line-sm) var(--line-style) var(--color-accent);
 
 			a {
 				padding-block-start: calc(var(--size-sm) + var(--line-md) - var(--line-sm));
@@ -194,9 +195,9 @@ body > footer {
 		block-size: 100%;
 		padding: var(--size-sm) calc(var(--size-sm) / 2);
 		text-decoration: none;
-		transition: background-color 0.2s ease;
 
-		&:hover {
+		&:hover,
+		&:focus-visible {
 			background-color: var(--color-tint);
 		}
 
