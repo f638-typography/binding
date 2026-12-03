@@ -11,10 +11,7 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-		<title>
-			Interface Writing: Code for Humans, by Nicole Fenton with responses
-			by f638
-		</title>
+		<title>Interface Writing: Code for Humans, by Nicole Fenton with responses by f638</title>
 	</head>
 
 	<!-- HTML Copy of manuscript: to review comments and structure. Spread as reference-->
@@ -42,77 +39,37 @@
 		<nav class="binding" aria-label="A Good Start">
 			<ul>
 				<li><a href="../index.html">Home</a></li>
-				<li class="interface-writing">
-					<a
-						href="../interface-writing/index.html"
-						aria-current="page"
-						>Interface Writing</a
-					>
-				</li>
-				<li class="hover-states">
-					<a href="../hover-states/index.html">Hover States</a>
-				</li>
-				<li class="essay-thesis">
-					<a href="../essay-thesis/index.html">Essay/Thesis</a>
-				</li>
+				<li class="interface-writing"><a href="../interface-writing/index.html" aria-current="page">Interface Writing</a></li>
+				<li class="hover-states"><a href="../hover-states/index.html">Hover States</a></li>
+				<li class="essay-thesis"><a href="../essay-thesis/index.html">Essay/Thesis</a></li>
 			</ul>
 		</nav>
 		<main>
 			<article id="article">
 				<header>
-					<p>
-						I gave this talk at
-						<a href="https://burlingtonrubyconference.com"
-							>Burlington Ruby Conference</a
-						>
-						in Vermont and
-						<a href="https://2014.blendconf.com"
-							>Blend Conference</a
-						>
-						in Charlotte, North Carolina.
-					</p>
+					<p>I gave this talk at <a href="https://burlingtonrubyconference.com">Burlington Ruby Conference</a> in Vermont and <a href="https://2014.blendconf.com">Blend Conference</a> in Charlotte, North Carolina.</p>
 				</header>
 				<!--
 					removing the <em> on longer sentences and use <strong> following our description above
 					exclude "." for strong highlight as this is not the full sentence
 				-->
-				<p>
-					The web and the world are full of instructions. Everywhere
-					you go, signs and people are
-					<strong>telling you what to do</strong>.
-				</p>
+				<p>The web and the world are full of instructions. Everywhere you go, signs and people are <strong>telling you what to do</strong>.</p>
 				<ol>
 					<li>Walk. Don’t walk.</li>
-					<li>
-						Follow me please. Stop. Hang on. Please stand clear.
-					</li>
+					<li>Follow me please. Stop. Hang on. Please stand clear.</li>
 					<li>Fasten your seatbelt. Read this.</li>
 					<li>Do this.</li>
-					<li>
-						Take this. Buy this. Find us on Facebook. Please enter
-						your name.
-					</li>
+					<li>Take this. Buy this. Find us on Facebook. Please enter your name.</li>
 				</ol>
 				<p>You get the idea. <strong>So bossy.</strong></p>
 				<hr />
 				<p>Think about the app you’re building right now.</p>
-				<p>
-					<span class="highlight rules"><svg viewBox="-50 -50 100 100" aria-hidden="true"><rect class="a" x="-50" y="-50" width="100" height="100" /><rect class="b" x="-50" y="-50" width="100" height="100" /></svg></span>
-					What actions can people take? What are you asking them to
-					do? What are you allowing them to do? What are the rules and
-					dead-ends? What sort of language do you use to guide people?
-				</p>
+				<p><span class="highlight rules"><svg viewBox="-50 -50 100 100" aria-hidden="true"><rect class="a" x="-50" y="-50" width="100" height="100" /><rect class="b" x="-50" y="-50" width="100" height="100" /></svg></span> What actions can people take? What are you asking them to do? What are you allowing them to do? What are the rules and dead-ends? What sort of language do you use to guide people?</p>
 				<!--
 					Adding <dfn> tag
 					Adding <em> to highlight
 				-->
-				<p>
-					Whatever you’re building, you need to think about the
-					content in the database and the instructions around it. I
-					call those things <em><dfn>interface writing</dfn></em
-					>. Some people call them <em><dfn>microcopy</dfn></em> since
-					they’re usually short.
-				</p>
+				<p>Whatever you’re building, you need to think about the content in the database and the instructions around it. I call those things <em><dfn>interface writing</dfn></em>. Some people call them <em><dfn>microcopy</dfn></em> since they’re usually short.</p>
 				<section>
 					<h2>Interface writing</h2>
 					<ul>
@@ -131,101 +88,27 @@
 					<!--
 						Adding <i> as to represent idiomatic text, technical terms, taxonomical designations, etc.
 					-->
-					<p>
-						From navigation links and buttons to product tours,
-						forms, and error messages—every <i>string</i> in your
-						database is an instruction. These are your signposts,
-						and they grab your reader’s attention.
-					</p>
-					<p>
-						As developers and writers, you have a lot of power. The
-						user wants something. Maybe it’s information, an easier
-						way of doing things, chocolate chip cookies, or
-						hilarious cat videos.
-					</p>
-					<p>
-						With clear instructions and a warm tone, you can help
-						them find what they need quickly without having to ask
-						anyone for help.
-					</p>
+					<p>From navigation links and buttons to product tours, forms, and error messages—every <i>string</i> in your database is an instruction. These are your signposts, and they grab your reader’s attention.</p>
+					<p>As developers and writers, you have a lot of power. The user wants something. Maybe it’s information, an easier way of doing things, chocolate chip cookies, or hilarious cat videos.</p>
+					<p>With clear instructions and a warm tone, you can help them find what they need quickly without having to ask anyone for help.</p>
 
 					<hr />
 					<!--
 						Adding <abbr>
 						Replaced others via search
 					-->
-					<p>
-						Let me tell you a story. This is my dad. He’s a test
-						engineer. He works on semiconductors and develops tests
-						for parts and batteries. So growing up, we always had
-						computers around the house and the latest in
-						<abbr title="personal computer">PC</abbr>
-						technology.
-					</p>
-					<p>
-						We used to have this program called
-						<abbr title="Doctor">Dr.</abbr>
-						Sbaitso, which you may have heard of. It was a
-						computerized psychologist slash artificial intelligence
-						program designed to show off sound cards, but I thought
-						it was a game and used to play with it for hours.
-					</p>
-					<p>
-						<span class="highlight bored"><svg viewBox="-50 -50 100 100" aria-hidden="true"><rect class="a" x="-50" y="-50" width="100" height="100" /><rect class="b" x="-50" y="-50" width="100" height="100" /></svg></span>
-						This is what it looked like. A typical, boring
-						<abbr title="Disk Operating System">DOS</abbr>
-						interface.
-					</p>
-					<p>
-						<abbr title="Doctor">Dr.</abbr> Sbaitso would tell me
-						what to do and I’d tell him about my 9-year-old
-						problems. At the time, I was usually hungry or tired or
-						bored. So I would answer in one of three ways.
-					</p>
+					<p>Let me tell you a story. This is my dad. He’s a test engineer. He works on semiconductors and develops tests for parts and batteries. So growing up, we always had computers around the house and the latest in <abbr title="personal computer">PC</abbr> technology.</p>
+					<p>We used to have this program called <abbr title="Doctor">Dr.</abbr> Sbaitso, which you may have heard of. It was a computerized psychologist slash artificial intelligence program designed to show off sound cards, but I thought it was a game and used to play with it for hours.</p>
+					<p><span class="highlight bored"><svg viewBox="-50 -50 100 100" aria-hidden="true"><rect class="a" x="-50" y="-50" width="100" height="100" /><rect class="b" x="-50" y="-50" width="100" height="100" /></svg></span> This is what it looked like. A typical, boring <abbr title="Disk Operating System">DOS</abbr> interface.</p>
+					<p><abbr title="Doctor">Dr.</abbr> Sbaitso would tell me what to do and I’d tell him about my 9-year-old problems. At the time, I was usually hungry or tired or bored. So I would answer in one of three ways.</p>
 					<!--
 						Adding <q> to the quotations
 					-->
-					<p>
-						And then he would ask, <q>Why are you bored?</q> or
-						<q>Are you sure you are bored?</q> And then I would say,
-						yes, I’m sure and start repeating myself. Next thing I
-						know, he’s shouting a <i>zen koan</i> at me like this:
-					</p>
-					<p>
-						And this would result in me having a tiny existential
-						freakout. I would get sick of that topic and switch over
-						to cussing or saying something inappropriate. And if I
-						did that long enough,
-						<abbr title="Doctor">Dr.</abbr> Sbaitso would throw a
-						<a href="https://www.youtube.com/watch?v=1GaWfCWcW3M"
-							><i>parity error</i></a
-						>.
-					</p>
-					<p>
-						The reason I bring this up is that it shapes how I think
-						about interface writing.
-						<abbr title="Doctor">Dr.</abbr> Sbaitso was
-						pre-programmed with all of these different strings to
-						respond with.
-					</p>
-					<p>
-						And while most of them were cold, poorly punctuated, and
-						hilariously impersonal, the model of prompting the
-						reader—this kind of call and response—really worked. It
-						felt like a conversation. Maybe it was a little awkward,
-						but it was a good start.
-					</p>
-					<p>
-						<span class="highlight sense"><svg viewBox="-50 -50 100 100" aria-hidden="true"><rect class="a" x="-50" y="-50" width="100" height="100" /><rect class="b" x="-50" y="-50" width="100" height="100" /></svg></span>
-						When you’re writing for the web, you’re having the same
-						sort of conversation with your readers. You’re telling
-						them to do something or asking them a question. Above
-						all, you want it to make sense and feel natural to them.
-						Our strings have to be useful—not funny—so we need to do
-						the extra work of figuring out what our readers need.
-						That makes it easier to show people around, ask for more
-						of their time, or get them to take a particular action.
-					</p>
+					<p>And then he would ask, <q>Why are you bored?</q> or <q>Are you sure you are bored?</q> And then I would say, yes, I’m sure and start repeating myself. Next thing I know, he’s shouting a <i>zen koan</i> at me like this:</p>
+					<p>And this would result in me having a tiny existential freakout. I would get sick of that topic and switch over to cussing or saying something inappropriate. And if I did that long enough, <abbr title="Doctor">Dr.</abbr> Sbaitso would throw a <a href="https://www.youtube.com/watch?v=1GaWfCWcW3M"><i>parity error</i></a>.</p>
+					<p>The reason I bring this up is that it shapes how I think about interface writing. <abbr title="Doctor">Dr.</abbr> Sbaitso was pre-programmed with all of these different strings to respond with.</p>
+					<p>And while most of them were cold, poorly punctuated, and hilariously impersonal, the model of prompting the reader—this kind of call and response—really worked. It felt like a conversation. Maybe it was a little awkward, but it was a good start.</p>
+					<p><span class="highlight sense"><svg viewBox="-50 -50 100 100" aria-hidden="true"><rect class="a" x="-50" y="-50" width="100" height="100" /><rect class="b" x="-50" y="-50" width="100" height="100" /></svg></span> When you’re writing for the web, you’re having the same sort of conversation with your readers. You’re telling them to do something or asking them a question. Above all, you want it to make sense and feel natural to them. Our strings have to be useful—not funny—so we need to do the extra work of figuring out what our readers need. That makes it easier to show people around, ask for more of their time, or get them to take a particular action.</p>
 					<!--
 
 						Adding fig description: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/figure
@@ -235,54 +118,21 @@
 					-->
 					<figure>
 						<figcaption>
-							<p>
-								In his essay
-								<cite
-									><a
-										href="https://medium.com/weird-future/we-have-always-coded-2acc5ba75929"
-										>We Have Always Coded</a
-									></cite
-								>, Tim Maly says:
-							</p>
+							<p>In his essay <cite><a href="https://medium.com/weird-future/we-have-always-coded-2acc5ba75929">We Have Always Coded</a></cite>, Tim Maly says:</p>
 						</figcaption>
-						<blockquote
-							cite="https://medium.com/weird-future/we-have-always-coded-2acc5ba75929"
-						>
-							<p>
-								<q
-									>It is no coincidence that many women have
-									compared weaving code to instructing a
-									child. With both kids and computers, you
-									must carefully think through what you want
-									them to do, and then carefully phrase your
-									commands.</q
-								>
-							</p>
+						<blockquote cite="https://medium.com/weird-future/we-have-always-coded-2acc5ba75929">
+							<p><q>It is no coincidence that many women have compared weaving code to instructing a child. With both kids and computers, you must carefully think through what you want them to do, and then carefully phrase your commands.</q></p>
 						</blockquote>
 					</figure>
-					<p>
-						From a high level, these are my goals when I’m writing
-						strings:
-					</p>
+					<p>From a high level, these are my goals when I’m writing strings:</p>
 					<ul>
 						<li>Be clear.</li>
 						<li>Be kind.</li>
 						<li>Be careful.</li>
 						<li>Be honest.</li>
 					</ul>
-					<p>
-						Focus on the reader’s needs. Think about the
-						implications of what you’re asking for. Be honest about
-						what you’re doing with the data. That’s extremely
-						important.
-					</p>
-					<p>
-						<span class="highlight form"><svg viewBox="-50 -50 100 100" aria-hidden="true"><rect class="a" x="-50" y="-50" width="100" height="100" /><rect class="b" x="-50" y="-50" width="100" height="100" /></svg></span>
-						Frank Chimero says,
-						<q>Every form is a question.</q> What are you asking
-						through forms and flows? How can you make those
-						questions meaningful and generous for your users?
-					</p>
+					<p>Focus on the reader’s needs. Think about the implications of what you’re asking for. Be honest about what you’re doing with the data. That’s extremely important.</p>
+					<p><span class="highlight form"><svg viewBox="-50 -50 100 100" aria-hidden="true"><rect class="a" x="-50" y="-50" width="100" height="100" /><rect class="b" x="-50" y="-50" width="100" height="100" /></svg></span> Frank Chimero says, <q>Every form is a question.</q> What are you asking through forms and flows? How can you make those questions meaningful and generous for your users?</p>
 					<p>Here are some examples of things you might be asking:</p>
 					<ul class="questions">
 						<li>How can we help you?</li>
@@ -298,22 +148,8 @@
 						<li>Is it okay if we share this information?</li>
 						<li>What do you think about when you’re alone?</li>
 					</ul>
-					<p>
-						You probably wouldn’t ask a complete stranger these
-						things without a conversation or consent.
-					</p>
-					<p>
-						<span class="highlight one-sided"><svg viewBox="-50 -50 100 100" aria-hidden="true"><rect class="a" x="-50" y="-50" width="100" height="100" /><rect class="b" x="-50" y="-50" width="100" height="100" /></svg></span>
-						Each of these interactions should feel like a
-						conversation between two people who trust each other and
-						deserve each other’s trust. It can’t be one-sided.
-						Unless you want to be cold like
-						<abbr title="Doctor">Dr.</abbr> Sbaitso or creepy like
-						<a href="https://en.wikipedia.org/wiki/HAL_9000">HAL</a
-						>, you need to take the time to think about these
-						prompts and put yourself in the reader’s shoes. So let’s
-						talk about how to do this.
-					</p>
+					<p>You probably wouldn’t ask a complete stranger these things without a conversation or consent.</p>
+					<p><span class="highlight one-sided"><svg viewBox="-50 -50 100 100" aria-hidden="true"><rect class="a" x="-50" y="-50" width="100" height="100" /><rect class="b" x="-50" y="-50" width="100" height="100" /></svg></span> Each of these interactions should feel like a conversation between two people who trust each other and deserve each other’s trust. It can’t be one-sided. Unless you want to be cold like <abbr title="Doctor">Dr.</abbr> Sbaitso or creepy like <a href="https://en.wikipedia.org/wiki/HAL_9000">HAL</a>, you need to take the time to think about these prompts and put yourself in the reader’s shoes. So let’s talk about how to do this.</p>
 				</section>
 				<section>
 					<h2>Tips</h2>
@@ -326,10 +162,7 @@
 					</ol>
 					<section>
 						<h3>Start with questions.</h3>
-						<p>
-							It’s easy to ship something out in a hurry. Before
-							you do, ask yourself a few simple questions:
-						</p>
+						<p>It’s easy to ship something out in a hurry. Before you do, ask yourself a few simple questions:</p>
 						<ul class="questions">
 							<li>What is the user trying to do?</li>
 							<li>What might they be feeling?</li>
@@ -338,67 +171,16 @@
 							<li>What do they need to understand?</li>
 							<li>Why does this matter to them?</li>
 						</ul>
-						<p>
-							When you’re looking at a particular interface label
-							or message, keep it short and focused on what the
-							reader needs. (See the full list of
-							<a
-								href="https://www.nicelysaid.co/research-questions"
-								>research questions</a
-							>
-							from my book.)
-						</p>
+						<p>When you’re looking at a particular interface label or message, keep it short and focused on what the reader needs. (See the full list of <a href="https://www.nicelysaid.co/research-questions">research questions</a> from my book.)</p>
 					</section>
 					<section>
 						<h3>Be a good tour guide.</h3>
-						<p>
-							Think about what you’d do if one of your close
-							friends came to visit you at work, or maybe they’re
-							in from out of town. You’d probably show them a few
-							of your favorite things. Give the reader that same
-							sort of care. You know your apps and websites better
-							than most people, so use that to your advantage.
-						</p>
-						<p>
-							If you’re not sure where to start, make a map for
-							yourself. Take screenshots of each part of a flow
-							and look at them together. Start with your signup,
-							checkout, or donation flows. See where you can add
-							specific details and useful examples to simplify
-							your instructions.
-						</p>
-						<p>
-							<span class="highlight dead-ends"><svg viewBox="-50 -50 100 100" aria-hidden="true"><rect class="a" x="-50" y="-50" width="100" height="100" /><rect class="b" x="-50" y="-50" width="100" height="100" /></svg></span>
-							Think about the hidden gems on your site too. If the
-							user isn’t ready to make a purchase or sign up, what
-							else can they do? I like to think of this as the
-							<cite>Choose Your Own Adventure</cite> approach to
-							web design. Don’t leave the user hanging, and watch
-							out for dead-ends. Tell them what to expect and help
-							them accomplish their goal.
-						</p>
-						<p>
-							Remember that you’re working with <i>hypertext</i>.
-							You can include links or images to make your point.
-						</p>
-						<p>
-							Here’s an example from
-							<a href="https://pinterest.com">Pinterest</a>. You
-							can see the cocktail my friend Tom pinned, along
-							with other pins he relates to this one and other
-							pins from the source. Pinterest is also prompting me
-							to sign up, since it only takes a second or two.
-							They’re making all of those paths clear.
-						</p>
-						<p>
-							Every now and then, check your terms for clarity
-							too. Make a list of the buttons and navigation links
-							on your site to make sure they’re consistent. Some
-							people call this a
-							<em><dfn>nomenclature audit</dfn></em
-							>. Here are some examples from
-							<a href="https://basecamp.com">Basecamp</a>:
-						</p>
+						<p>Think about what you’d do if one of your close friends came to visit you at work, or maybe they’re in from out of town. You’d probably show them a few of your favorite things. Give the reader that same sort of care. You know your apps and websites better than most people, so use that to your advantage.</p>
+						<p>If you’re not sure where to start, make a map for yourself. Take screenshots of each part of a flow and look at them together. Start with your signup, checkout, or donation flows. See where you can add specific details and useful examples to simplify your instructions.</p>
+						<p><span class="highlight dead-ends"><svg viewBox="-50 -50 100 100" aria-hidden="true"><rect class="a" x="-50" y="-50" width="100" height="100" /><rect class="b" x="-50" y="-50" width="100" height="100" /></svg></span> Think about the hidden gems on your site too. If the user isn’t ready to make a purchase or sign up, what else can they do? I like to think of this as the <cite>Choose Your Own Adventure</cite> approach to web design. Don’t leave the user hanging, and watch out for dead-ends. Tell them what to expect and help them accomplish their goal.</p>
+						<p>Remember that you’re working with <i>hypertext</i>. You can include links or images to make your point.</p>
+						<p>Here’s an example from <a href="https://pinterest.com">Pinterest</a>. You can see the cocktail my friend Tom pinned, along with other pins he relates to this one and other pins from the source. Pinterest is also prompting me to sign up, since it only takes a second or two. They’re making all of those paths clear.</p>
+						<p>Every now and then, check your terms for clarity too. Make a list of the buttons and navigation links on your site to make sure they’re consistent. Some people call this a <em><dfn>nomenclature audit</dfn></em>. Here are some examples from <a href="https://basecamp.com">Basecamp</a>:</p>
 						<ul>
 							<li>Log in</li>
 							<li>Sign up today</li>
@@ -408,24 +190,8 @@
 							<li>Settings</li>
 							<li>Sign out</li>
 						</ul>
-						<p>
-							Right away, you can see which ones are too similar.
-							They’re using both “Log in” and “Sign in,” so I’d
-							suggest cutting the “Log in” language to simplify.
-							You can also see that they’re having a trouble
-							deciding if the reader is “you” or “me.” I usually
-							go with “you” to avoid the confusion, but you could
-							also cut the pronouns and possessive adjectives.
-						</p>
-						<p>
-							The terms you choose are a style choice; it’s not
-							about right and wrong. But you should be consistent
-							and match the language your users relate to. If you
-							call something “notifications” in one place, call
-							them “notifications” everywhere. That will help you
-							reduce <i>cognitive load</i> on your readers and
-							save money on translations, too.
-						</p>
+						<p>Right away, you can see which ones are too similar. They’re using both “Log in” and “Sign in,” so I’d suggest cutting the “Log in” language to simplify. You can also see that they’re having a trouble deciding if the reader is “you” or “me.” I usually go with “you” to avoid the confusion, but you could also cut the pronouns and possessive adjectives.</p>
+						<p>The terms you choose are a style choice; it’s not about right and wrong. But you should be consistent and match the language your users relate to. If you call something “notifications” in one place, call them “notifications” everywhere. That will help you reduce <i>cognitive load</i> on your readers and save money on translations, too.</p>
 					</section>
 					<section>
 						<h3>Turn your chair.</h3>
@@ -433,201 +199,52 @@
 							Add a new strong for our highlight, including the "." as this is the full sentence
 							Keeping <em> on the single words to and at, to capture the authors original intent
 						-->
-						<p>
-							Shift your focus to your readers.
-							<strong
-								>Talk <em>to</em> them, not
-								<em>at</em> them.</strong
-							>
-							Use positive language and avoid yammering on about
-							your company or your interface. The system isn’t the
-							point.
-						</p>
+						<p>Shift your focus to your readers. <strong>Talk <em>to</em> them, not <em>at</em> them.</strong> Use positive language and avoid yammering on about your company or your interface. The system isn’t the point.</p>
 
-						<p>
-							Here’s a great
-							<a
-								href="https://www.nicolefenton.com/media/pages/writing/interface-writing/c3796c6751-1777348932/interfaces21.png"
-								target="_blank"
-								>example from Square Cash</a
-							>.
-						</p>
-						<p class="example">
-							They’re telling me exactly what happened—I sent $50
-							to my husband—without yammering on about themselves.
-							They didn’t say, “We have received your request to
-							send $50...” or “Thanks for using Square Cash, the
-							best way to send cash monies...” And that little
-							“Report problem” link is simple and clear.
-						</p>
-						<p>
-							Here’s another
-							<a
-								href="https://www.nicolefenton.com/media/pages/writing/interface-writing/2df4272146-1777348932/interfaces22.png"
-								target="_blank"
-								>example from Oyster</a
-							>, a book subscription service:
-						</p>
+						<p>Here’s a great <a href="https://www.nicolefenton.com/media/pages/writing/interface-writing/c3796c6751-1777348932/interfaces21.png" target="_blank">example from Square Cash</a>.</p>
+						<p class="example">They’re telling me exactly what happened—I sent $50 to my husband—without yammering on about themselves. They didn’t say, “We have received your request to send $50...” or “Thanks for using Square Cash, the best way to send cash monies...” And that little “Report problem” link is simple and clear.</p>
+						<p>Here’s another <a href="https://www.nicolefenton.com/media/pages/writing/interface-writing/2df4272146-1777348932/interfaces22.png" target="_blank">example from Oyster</a>, a book subscription service:</p>
 						<!--
 							Adding quotes as html tag <q>
 						-->
-						<p class="example">
-							I signed up for their trial and they sent me a link
-							to their mobile app. But instead of talking about
-							themselves or explaining the features, they’re
-							helping me get right to it. They say,
-							<q
-								>Why are you still reading this email? Download
-								the app and dive into your first book!</q
-							>
-							I love that.
-						</p>
+						<p class="example">I signed up for their trial and they sent me a link to their mobile app. But instead of talking about themselves or explaining the features, they’re helping me get right to it. They say, <q>Why are you still reading this email? Download the app and dive into your first book!</q> I love that.</p>
 					</section>
 					<section>
 						<h3>Show you care.</h3>
-						<p>
-							Now’s the time when I’ll tell you
-							<strong>what <em>not</em> to do</strong>, since some
-							people find that useful.
-						</p>
-						<p>
-							<strong
-								>Don’t assume you’re the core audience.</strong
-							>
-							Most of the time, we’re not designing for ourselves.
-							Think about the universe of people out there. Word
-							choice is extremely important when you’re trying to
-							grow.
-						</p>
-						<p>
-							<span class="highlight bullshit"><svg viewBox="-50 -50 100 100" aria-hidden="true"><rect class="a" x="-50" y="-50" width="100" height="100" /><rect class="b" x="-50" y="-50" width="100" height="100" /></svg></span>
-							<strong>Avoid jargon and catchphrases.</strong> Cut
-							the bullshit. You don’t have to be hip or clever,
-							but you do have to be nice.
-						</p>
+						<p>Now’s the time when I’ll tell you <strong>what <em>not</em> to do</strong>, since some people find that useful.</p>
+						<p><strong>Don’t assume you’re the core audience.</strong> Most of the time, we’re not designing for ourselves. Think about the universe of people out there. Word choice is extremely important when you’re trying to grow.</p>
+						<p><span class="highlight bullshit"><svg viewBox="-50 -50 100 100" aria-hidden="true"><rect class="a" x="-50" y="-50" width="100" height="100" /><rect class="b" x="-50" y="-50" width="100" height="100" /></svg></span> <strong>Avoid jargon and catchphrases.</strong> Cut the bullshit. You don’t have to be hip or clever, but you do have to be nice.</p>
 
 						<!--
 							Adding technical <i>
 						-->
-						<p>
-							<strong
-								>Don’t assume dichotomies or binaries will do
-								the trick.</strong
-							>
-							Not everything will fit into a <i>boolean</i>. Real
-							life is complicated. As an example, some people are
-							neither male nor female. They’re still people and
-							they deserve our consideration.
-						</p>
-						<p>
-							<strong>Don’t interrupt.</strong> Keep things
-							focused and make sure this is the best time to
-							deliver this message.
-						</p>
+						<p><strong>Don’t assume dichotomies or binaries will do the trick.</strong> Not everything will fit into a <i>boolean</i>. Real life is complicated. As an example, some people are neither male nor female. They’re still people and they deserve our consideration.</p>
+						<p><strong>Don’t interrupt.</strong> Keep things focused and make sure this is the best time to deliver this message.</p>
 						<p><strong>Don’t be a robot.</strong> Don’t do this:</p>
-						<p>
-							One way to avoid this is to read your work aloud
-							before you ship it. If you work in an open office,
-							it may seem embarrassing to mumble strings to
-							yourself, but it makes a huge difference. Make sure
-							it sounds like you, not too formal or stuffy.
-						</p>
-						<p>
-							Here’s a good
-							<a
-								href="https://www.nicolefenton.com/media/pages/writing/interface-writing/89084983cf-1777348932/interfaces25.png"
-								target="_blank"
-								>example from GitHub</a
-							>.
-						</p>
-						<p class="example">
-							It sounds like it came from a person—and they get
-							bonus points for recommending support links while
-							the page is out of commission.
-						</p>
-						<p>
-							Here’s
-							<a
-								href="https://www.nicolefenton.com/media/pages/writing/interface-writing/058108a4a4-1777348932/interfaces26.png"
-								target="_blank"
-								>one from MailChimp</a
-							>.
-						</p>
-						<p class="example">
-							It’s friendly and clear. And they even take the time
-							to show me what makes a good password so I don’t
-							have to guess six times.
-						</p>
-						<p>
-							<strong>Don’t waste time.</strong> Your time is
-							expensive, but your users’ time is what matters
-							most. You work at an incredible scale—and if you’re
-							lucky, hundreds of thousands of people will read
-							your work. You have more readers than most published
-							authors! Be proud and careful with that power.
-						</p>
+						<p>One way to avoid this is to read your work aloud before you ship it. If you work in an open office, it may seem embarrassing to mumble strings to yourself, but it makes a huge difference. Make sure it sounds like you, not too formal or stuffy.</p>
+						<p>Here’s a good <a href="https://www.nicolefenton.com/media/pages/writing/interface-writing/89084983cf-1777348932/interfaces25.png" target="_blank">example from GitHub</a>.</p>
+						<p class="example">It sounds like it came from a person—and they get bonus points for recommending support links while the page is out of commission.</p>
+						<p>Here’s <a href="https://www.nicolefenton.com/media/pages/writing/interface-writing/058108a4a4-1777348932/interfaces26.png" target="_blank">one from MailChimp</a>.</p>
+						<p class="example">It’s friendly and clear. And they even take the time to show me what makes a good password so I don’t have to guess six times.</p>
+						<p><strong>Don’t waste time.</strong> Your time is expensive, but your users’ time is what matters most. You work at an incredible scale—and if you’re lucky, hundreds of thousands of people will read your work. You have more readers than most published authors! Be proud and careful with that power.</p>
 						<!-- adding fig description: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/figure
 							following learnings from spread
 						-->
 						<figure>
 							<figcaption>
-								<p>
-									As Paul Ford says in
-									<cite
-										><a
-											href="https://web.archive.org/web/20130901000000*/https://contentsmagazine.com/articles/10-timeframes/"
-											>10 Timeframes</a
-										></cite
-									>:
-								</p>
+								<p>As Paul Ford says in <cite><a href="https://web.archive.org/web/20130901000000*/https://contentsmagazine.com/articles/10-timeframes/">10 Timeframes</a></cite>:</p>
 							</figcaption>
-							<blockquote
-								cite="https://web.archive.org/web/20130901000000*/https://contentsmagazine.com/articles/10-timeframes/"
-							>
-								<p>
-									“The only unit of time that matters is
-									heartbeats. The time you spend is not your
-									own.”
-								</p>
+							<blockquote cite="https://web.archive.org/web/20130901000000*/https://contentsmagazine.com/articles/10-timeframes/">
+								<p>“The only unit of time that matters is heartbeats. The time you spend is not your own.”</p>
 							</blockquote>
 						</figure>
 					</section>
 					<section>
 						<h3>Write iteratively.</h3>
-						<p>
-							You write code iteratively, so why not the rest of
-							it? It’s okay if your interface writing isn’t
-							perfect. But you better believe that you need to go
-							back and clean up those strings before you go live.
-						</p>
-						<p>
-							One way to make that easier is to organize your
-							code. Maybe you have a mailer folder for all of your
-							emails or an errors folder for your error messages.
-							You can do that in Ruby with your localization file.
-							Make it easy for yourself and your team to keep
-							things up to date. If you’re writing
-							<abbr title="quality assurance">QA</abbr> tests,
-							please don’t hard code strings into them. Start with
-							the assumption that the copy will change.
-						</p>
-						<p>
-							Writing is a messy, iterative process. Here’s an
-							example of what a writing plan looks like for me.
-							This is an illustration by Alvin Diec from the book
-							I coauthored,
-							<cite
-								><a href="https://nicelysaid.co"
-									>Nicely Said</a
-								></cite
-							>.
-						</p>
-						<p>
-							My process begins with the questions I mentioned,
-							and then I sketch a rough outline like this. Next, I
-							write a few variations. Here are some quick examples
-							of a button label:
-						</p>
+						<p>You write code iteratively, so why not the rest of it? It’s okay if your interface writing isn’t perfect. But you better believe that you need to go back and clean up those strings before you go live.</p>
+						<p>One way to make that easier is to organize your code. Maybe you have a mailer folder for all of your emails or an errors folder for your error messages. You can do that in Ruby with your localization file. Make it easy for yourself and your team to keep things up to date. If you’re writing <abbr title="quality assurance">QA</abbr> tests, please don’t hard code strings into them. Start with the assumption that the copy will change.</p>
+						<p>Writing is a messy, iterative process. Here’s an example of what a writing plan looks like for me. This is an illustration by Alvin Diec from the book I coauthored, <cite><a href="https://nicelysaid.co">Nicely Said</a></cite>.</p>
+						<p>My process begins with the questions I mentioned, and then I sketch a rough outline like this. Next, I write a few variations. Here are some quick examples of a button label:</p>
 						<ul>
 							<li>Save</li>
 							<li>Update</li>
@@ -637,34 +254,10 @@
 							<li>Publish</li>
 							<li>Comment</li>
 						</ul>
-						<p>
-							From here, I usually narrow it down to two or three
-							options. Writing copy variations makes it easier to
-							come up with something good, and it also gives you a
-							place to start when you’re <i>A/B testing</i>. Don’t
-							be afraid to test calls to action and navigation
-							labels. Those little details add up to huge
-							improvements in conversion and engagement.
-						</p>
-						<p>
-							You should
-							<strong
-								><em>never</em> test something you wouldn’t
-								ship</strong
-							>. Don’t throw your principles out for numbers. Your
-							readers don’t know a test from a normal piece of
-							text. If you’re not comfortable with a particular
-							phrase, it doesn’t belong in a test.
-						</p>
+						<p>From here, I usually narrow it down to two or three options. Writing copy variations makes it easier to come up with something good, and it also gives you a place to start when you’re <i>A/B testing</i>. Don’t be afraid to test calls to action and navigation labels. Those little details add up to huge improvements in conversion and engagement.</p>
+						<p>You should <strong><em>never</em> test something you wouldn’t ship</strong>. Don’t throw your principles out for numbers. Your readers don’t know a test from a normal piece of text. If you’re not comfortable with a particular phrase, it doesn’t belong in a test.</p>
 
-						<p>
-							<span class="highlight change"><svg viewBox="-50 -50 100 100" aria-hidden="true"><rect class="a" x="-50" y="-50" width="100" height="100" /><rect class="b" x="-50" y="-50" width="100" height="100" /></svg></span>
-							Lastly, remember the text can change. Don’t try to
-							perfect it the first time. Keep refining it. Make it
-							clear, and then make it clearer. Find a way to build
-							a system that works for your readers and your
-							business.
-						</p>
+						<p><span class="highlight change"><svg viewBox="-50 -50 100 100" aria-hidden="true"><rect class="a" x="-50" y="-50" width="100" height="100" /><rect class="b" x="-50" y="-50" width="100" height="100" /></svg></span> Lastly, remember the text can change. Don’t try to perfect it the first time. Keep refining it. Make it clear, and then make it clearer. Find a way to build a system that works for your readers and your business.</p>
 						<p>Thank you.</p>
 					</section>
 				</section>
@@ -675,52 +268,12 @@
 					Adding <cite>
 				-->
 				<ul>
-					<li>
-						<cite
-							><a href="https://nicelysaid.co"
-								>Nicely Said: Writing for the Web with Style and
-								Purpose</a
-							></cite
-						>
-					</li>
-					<li>
-						<cite
-							><a
-								href="https://gist.github.com/nicoleslaw/2155621"
-								>Tiny Content Framework</a
-							></cite
-						>
-					</li>
-					<li>
-						<cite
-							><a
-								href="https://www.nicolefenton.com/writing-for-beginners"
-								>Writing for Beginners</a
-							></cite
-						>
-					</li>
-					<li>
-						<cite
-							><a
-								href="https://www.swellcontent.com/2012/02/baby-steps-to-better-product-content/"
-								>Baby Steps to Better Product Content</a
-							></cite
-						>
-					</li>
-					<li>
-						<cite
-							><a
-								href="https://www.swellcontent.com/2012/04/working-with-developers/"
-								>Working on Content with Developers</a
-							></cite
-						>
-					</li>
-					<li>
-						<a href="https://www.x-entertainment.com/articles/0952/"
-							><abbr title="Doctor">Dr.</abbr> Sbaitso</a
-						>
-						from Creative Labs
-					</li>
+					<li><cite><a href="https://nicelysaid.co">Nicely Said: Writing for the Web with Style and Purpose</a></cite></li>
+					<li><cite><a href="https://gist.github.com/nicoleslaw/2155621">Tiny Content Framework</a></cite></li>
+					<li><cite><a href="https://www.nicolefenton.com/writing-for-beginners">Writing for Beginners</a></cite></li>
+					<li><cite><a href="https://www.swellcontent.com/2012/02/baby-steps-to-better-product-content/">Baby Steps to Better Product Content</a></cite></li>
+					<li><cite><a href="https://www.swellcontent.com/2012/04/working-with-developers/">Working on Content with Developers</a></cite></li>
+					<li><a href="https://www.x-entertainment.com/articles/0952/"><abbr title="Doctor">Dr.</abbr> Sbaitso</a> from Creative Labs</li>
 				</ul>
 			</aside>
 		</main>
@@ -728,15 +281,9 @@
 			Adding <footer>
 		-->
 		<footer>
-			<p class="author">
-				<a href="https://www.nicolefenton.com/interface-writing/"
-					>Nicole Fenton</a
-				>
-			</p>
+			<p class="author"><a href="https://www.nicolefenton.com/interface-writing/">Nicole Fenton</a></p>
 			<!-- Text from https://www.nicolefenton.com/ -->
-			<p class="bio">
-				Nicole Fenton is an experience designer and researcher based in Virginia.
-			</p>
+			<p class="bio">Nicole Fenton is an experience designer and researcher based in Virginia.</p>
 			<p><a href="#top">Back to top</a></p>
 			<p><a href="../hover-states/index.html">Next: Hover States →</a></p>
 		</footer>
