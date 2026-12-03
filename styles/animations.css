@@ -1,0 +1,175 @@
+/*
+	Multiple transitions
+	https://typography-interaction-2627.github.io/topic/advanced-css/#multiple-transitions
+
+	The actual hover and shape states sit in style.css
+
+	https://www.reddit.com/r/framer/comments/1ck9292/how_to_automatically_convert_svgs_and_text_to/
+	https://developer.mozilla.org/ko/docs/Web/CSS/Reference/Properties/mix-blend-mode
+	https://typography-interaction-2627.github.io/topic/advanced-css/#keyframes
+
+	calculation_down = viewport - svg_size - gap_top - dock_bottom
+	bottom = viewport - svg_size - (gap_top + gap_bottom, same as *2)
+*/
+
+@keyframes svg-transform {
+	0% {
+		transform: translate(0, 0) scale(1);
+	}
+	5%, 95% {
+		transform: translate(0, calc(100vh - var(--svg-size) - var(--size-xl) - var(--svg-dock-bottom))) scale(var(--svg-scale));
+	}
+	100% {
+		transform: translate(0, calc(100vh - var(--svg-size) - var(--size-xl) * 2)) scale(1);
+	}
+}
+
+/*
+	https://typography-interaction-2627.github.io/topic/advanced-css/#scroll-driven-animations
+	https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-range
+
+	entry + gap_dock = start
+	cover 50% = end
+*/
+
+@keyframes scroll-svg {
+	0% {
+		background-color: var(--color-bg);
+		color: var(--color-text);
+	}
+	100% {
+		background-color: var(--color-text);
+		color: var(--color-bg);
+	}
+}
+
+/* square - strings */
+@keyframes svg-a {
+	0% { transform: scale(0.33, 1); }
+	100% { transform: scale(1, 1); }
+}
+
+@keyframes svg-b {
+	0% { transform: scale(1, 0.33); opacity: 1; }
+	100% { transform: scale(0, 0); opacity: 0; }
+}
+
+/* circle - hover */
+@keyframes svg-shape {
+	0% { border-radius: 0; }
+	100% { border-radius: 50%; }
+}
+
+/* dashed - essay */
+@keyframes svg-double-a {
+	0% { transform: translateY(0%) scale(0.33, 1); }
+	100% { transform: translateY(-33%) scale(1, 0.33); }
+}
+
+@keyframes svg-double-b {
+	0% { transform: translateY(0%) scale(1, 0.33); }
+	100% { transform: translateY(33%) scale(1, 0.33); }
+}
+
+@keyframes cover-svg-shape {
+	0%, 33%, 100% { border-radius: 0; }
+	66% { border-radius: 50%; }
+}
+
+@keyframes cover-svg-a {
+	0% { transform: scaleX(0.33); }
+	33%, 66% { transform: scale(1); }
+	100% { transform: translateY(-33%) scaleY(0.33); }
+}
+
+@keyframes cover-svg-b {
+	0% { transform: scaleY(0.33); opacity: 1; }
+	33%, 66% { transform: scale(0); opacity: 0; }
+	100% { transform: translateY(33%) scaleY(0.33); opacity: 1; }
+}
+
+@keyframes cover-card {
+	0%, 100% { background-color: transparent; }
+	50% { background-color: var(--color-tint); }
+}
+
+/*
+	Only enable motion when "Reduce Motion" is not turned on
+	https://typography-interaction-2627.github.io/topic/responsive/#prefers-contrast--prefers-reduced-motion
+*/
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+
+	.svg {
+		transition: transform 0.3s ease, border-radius 0.3s ease;
+
+		rect {
+			transition: transform 0.3s ease, opacity 0.3s ease;
+		}
+	}
+
+	body:has(footer) .svg {
+		animation: svg-transform linear both;
+		animation-timeline: scroll();
+	}
+
+	.highlight {
+		&::before,
+		svg,
+		rect {
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+			animation-timeline: view();
+			animation-range: entry var(--svg-dock-bottom) cover 50%;
+		}
+
+		&::before {
+			animation-name: scroll-svg;
+		}
+
+		svg {
+			.a { animation-name: svg-a; }
+			.b { animation-name: svg-b; }
+		}
+	}
+
+	.hover-states .highlight svg {
+		animation-name: svg-shape;
+	}
+
+	.essay-thesis .highlight svg {
+		.a { animation-name: svg-double-a; }
+		.b { animation-name: svg-double-b; }
+	}
+}
+
+/*
+	As per scroll driven animations link above
+	Cover the cards on homepage for an alternative representation of hover
+*/
+
+@media (prefers-reduced-motion: no-preference) and (width < 42rem) {
+	.home main li a {
+		animation: cover-card linear both;
+		animation-timeline: view();
+		animation-range: cover 35% cover 65%;
+	}
+
+	.home .svg {
+		animation: cover-svg-shape linear both;
+		animation-timeline: scroll();
+
+		.a {
+			animation: cover-svg-a linear both;
+			animation-timeline: scroll();
+		}
+
+		.b {
+			animation: cover-svg-b linear both;
+			animation-timeline: scroll();
+		}
+	}
+}

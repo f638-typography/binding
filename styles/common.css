@@ -73,10 +73,6 @@
 	--width-side: max(var(--size-md), (100% - var(--width-page)) / 2);
 }
 
-html {
-	scroll-behavior: smooth;
-}
-
 body {
 	/* a thick line opens at the top and bottom */
 	border-block: var(--line-lg) var(--line-style) var(--color-accent);
@@ -351,15 +347,6 @@ figure {
 	margin-inline-start: 45%;
 	border: var(--line-md) var(--line-style) var(--color-accent);
 
-	&::before,
-	svg,
-	rect {
-		animation-timing-function: linear;
-		animation-fill-mode: both;
-		animation-timeline: view();
-		animation-range: entry var(--svg-dock-bottom) cover 50%;
-	}
-
 	&::before {
 		font-weight: var(--weight-lg);
 		font-size: var(--size-xl);
@@ -368,7 +355,6 @@ figure {
 		text-wrap: balance;
 		padding: var(--size-md) var(--size-lg);
 		border-inline-start: var(--line-md) var(--line-style) var(--color-accent);
-		animation-name: scroll-svg;
 	}
 
 	svg {
@@ -383,12 +369,10 @@ figure {
 
 		.a {
 			transform: scaleX(0.33);
-			animation-name: svg-a;
 		}
 
 		.b {
 			transform: scaleY(0.33);
-			animation-name: svg-b;
 		}
 	}
 
@@ -463,61 +447,6 @@ aside {
 }
 
 /*
-	Multiple transitions
-	https://typography-interaction-2627.github.io/topic/advanced-css/#multiple-transitions
-
-	The actual transition effects sit under the style.css
-
-	https://www.reddit.com/r/framer/comments/1ck9292/how_to_automatically_convert_svgs_and_text_to/
-	https://developer.mozilla.org/ko/docs/Web/CSS/Reference/Properties/mix-blend-mode
-	https://typography-interaction-2627.github.io/topic/advanced-css/#keyframes
-
-	calc_dock = viewport - size_cube - gap_top - gap_dock
-	calc_land = viewport - size_cube - (gap_top + gap_bottom or same as *2)
-*/
-
-@keyframes svg-transform {
-	0% {
-		transform: translate(0, 0) scale(1);
-	}
-	5%, 95% {
-		transform: translate(0, calc(100vh - var(--svg-size) - var(--size-xl) - var(--svg-dock-bottom))) scale(var(--svg-scale));
-	}
-	100% {
-		transform: translate(0, calc(100vh - var(--svg-size) - var(--size-xl) * 2)) scale(1);
-	}
-}
-
-/*
-	https://typography-interaction-2627.github.io/topic/advanced-css/#scroll-driven-animations
-	https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-range
-
-	entry + margin_svg = start
-	contain margin_svg + height_svg_scaled = end
-*/
-
-@keyframes scroll-svg {
-	0% {
-		background-color: var(--color-bg);
-		color: var(--color-text);
-	}
-	100% {
-		background-color: var(--color-text);
-		color: var(--color-bg);
-	}
-}
-
-@keyframes svg-a {
-	0% { transform: scale(0.33, 1); }
-	100% { transform: scale(1, 1); }
-}
-
-@keyframes svg-b {
-	0% { transform: scale(1, 0.33); opacity: 1; }
-	100% { transform: scale(0, 0); opacity: 0; }
-}
-
-/*
 	Direction of the transform: transform-origin
 	https://cssreference.io/property/transform-origin/
 */
@@ -529,31 +458,9 @@ aside {
 	inline-size: var(--svg-size);
 	mix-blend-mode: difference;
 	overflow: hidden;
-	transition: transform 0.3s ease, border-radius 0.3s ease;
 	transform-origin: right bottom;
 
 	rect {
 		fill: white; /* Adding fill white to "reverse" the blende mode from difference*/
-		transition: transform 0.3s ease, opacity 0.3s ease;
-	}
-}
-
-body:has(footer) .svg {
-	animation: svg-transform linear both;
-	animation-timeline: scroll();
-}
-
-@media (prefers-reduced-motion: reduce) {
-	html {
-		scroll-behavior: auto;
-	}
-
-	.svg,
-	.svg rect,
-	.highlight::before,
-	.highlight svg,
-	.highlight svg rect {
-		transition: none;
-		animation: none;
 	}
 }
