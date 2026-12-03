@@ -19,50 +19,62 @@ body {
 }
 
 main {
-	padding-inline: var(--width-side);
 	padding-block: var(--size-xl) calc(var(--size-title) * 1.5);
-}
 
-main ul {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: var(--size-md);
-	margin-block-end: var(--size-title);
-}
+	ul {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--size-md);
+		margin-block-end: var(--size-xl);
 
-
-/*
-	min-block-size
-	https://typography-interaction-2627.github.io/topic/box-model/#constrained-by-min-max-
-*/
-main li {
-	border-block-start: var(--line-md) var(--line-style) var(--color-accent);
-
-	a {
-		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
-		block-size: 100%;
-		min-block-size: 9rem;
-		padding: var(--size-md) calc(var(--size-sm) / 2);
-		text-decoration: none;
-		transition: background-color 0.2s ease;
-
-		&:hover {
-			background-color: var(--color-tint);
+		@media (width >= 42rem) {
+			grid-template-columns: repeat(3, 1fr);
+			margin-block-end: var(--size-title);
 		}
 	}
 
-	.title {
-		font-size: var(--size-xl);
-		font-weight: var(--weight-lg);
-		line-height: 1.15;
-	}
 
-	p {
-		font-family: var(--font-mono);
-		font-size: calc(var(--size-sm) * 0.9);
-		margin-block: var(--size-md) 0;
+	/*
+		min-block-size
+		https://typography-interaction-2627.github.io/topic/box-model/#constrained-by-min-max-
+	*/
+	li {
+		border-block-start: var(--line-md) var(--line-style) var(--color-accent);
+
+		a {
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			block-size: 100%;
+			padding: var(--size-sm) calc(var(--size-sm) / 2) var(--size-md);
+			text-decoration: none;
+			transition: background-color 0.2s ease;
+
+			&:hover {
+				background-color: var(--color-tint);
+			}
+
+			@media (width >= 42rem) {
+				min-block-size: 9rem;
+				padding: var(--size-md) calc(var(--size-sm) / 2);
+			}
+		}
+
+		.title {
+			font-size: var(--size-xl);
+			font-weight: var(--weight-lg);
+			line-height: 1.15;
+		}
+
+		p {
+			font-family: var(--font-mono);
+			font-size: calc(var(--size-sm) * 0.9);
+			margin-block: calc(var(--size-xs) * 0.5) 0;
+
+			@media (width >= 42rem) {
+				margin-block-start: var(--size-md);
+			}
+		}
 	}
 }
 
@@ -72,25 +84,6 @@ main li {
 
 	p:last-child {
 		margin-block-end: 0;
-	}
-}
-
-@media (width < 42rem) {
-	main ul {
-		grid-template-columns: 1fr;
-		gap: var(--size-md);
-		margin-block-end: var(--size-xl);
-	}
-
-	main li {
-		a {
-			min-block-size: auto;
-			padding: var(--size-sm) calc(var(--size-sm) / 2) var(--size-md);
-		}
-
-		p {
-			margin-block-start: calc(var(--size-xs) * 0.5);
-		}
 	}
 }
 

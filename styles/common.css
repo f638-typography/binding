@@ -12,7 +12,7 @@
 :root {
 
 	--svg-size: min(33vw, 16rem);
-	--svg-scale: 0.33;
+	--svg-scale: 0.67;
 	--svg-dock-bottom: 9vh;
 
 	--font-text: "IBM Plex Sans", sans-serif;
@@ -38,6 +38,8 @@
 	--size-xl: calc(var(--size-lg) * var(--ratio));
 
 	--size-title: 3.35rem; /* a single element that is one off: the title */
+	--region-height: 21.5rem;
+	--list-indent: 2.5ch;
 
 	/* regular for the text, bold highlights */
 	--weight-md: 400;
@@ -47,6 +49,7 @@
 	--line-md: calc(var(--size-md) / 5);
 	--line-sm: calc(var(--line-md) / 3);
 	--line-lg: calc(var(--line-md) * 2);
+	--line-offset: 0.25em;
 
 	/* solid by default */
 	--line-style: solid;
@@ -71,6 +74,10 @@
 
 	*/
 	--width-side: max(var(--size-md), (100% - var(--width-page)) / 2);
+
+	@media (width >= 42rem) {
+		--svg-scale: 0.33;
+	}
 }
 
 body {
@@ -105,8 +112,9 @@ body > header,
 body > footer {
 	display: flex;
 	flex-wrap: wrap; /* on a small screen the row breaks by itself */
-	justify-content: space-between;
 	align-items: baseline; /* all on the same line: baseline */
+	align-content: space-between;
+	min-block-size: var(--region-height);
 	column-gap: var(--size-xl);
 
 	p {
@@ -116,19 +124,29 @@ body > footer {
 }
 
 body > header {
-	min-block-size: 21.5rem;
-	align-content: space-between;
+	justify-content: space-between;
 	padding-block: var(--size-xl) var(--size-title);
 	border-block-end: var(--line-lg) var(--line-style) var(--color-accent);
 }
 
 body > footer {
-	min-block-size: 21.5rem;
-	align-content: space-between;
 	justify-content: flex-start;
 	row-gap: var(--size-sm);
 	padding-block: var(--size-title) var(--size-xl);
 	border-block-start: var(--line-lg) var(--line-style) var(--color-accent);
+
+	.author {
+		margin-block-end: var(--size-sm);
+	}
+
+	.bio {
+		flex-basis: 100%;
+		margin-block-end: var(--size-title);
+
+		@media (width >= 42rem) {
+			padding-inline-end: calc(var(--svg-size) + var(--size-xl));
+		}
+	}
 }
 
 /*
@@ -143,10 +161,15 @@ body > footer {
 
 	ul {
 		display: grid;
-		grid-template-columns: repeat(4, 1fr);
-		gap: var(--size-md);
+		grid-template-columns: repeat(2, 1fr);
+		gap: var(--size-sm) var(--size-md);
 		margin-block-end: 0;
 		font-size: var(--size-sm);
+
+		@media (width >= 42rem) {
+			grid-template-columns: repeat(4, 1fr);
+			gap: var(--size-md);
+		}
 	}
 
 	li {
@@ -184,13 +207,6 @@ body > footer {
 	}
 }
 
-@media (width < 42rem) {
-	.binding ul {
-		grid-template-columns: repeat(2, 1fr);
-		gap: var(--size-sm) var(--size-md);
-	}
-}
-
 h1,
 h2,
 h3 {
@@ -218,31 +234,6 @@ footer .author {
 /* the same room at the top and at the end */
 h1 {
 	margin-block-start: var(--size-xl);
-}
-
-/*
-	flex-basis example - child takes up 100% of parent
-	https://typography-interaction-2627.github.io/topic/flexbox/#flex-basis
-*/
-
-footer .author {
-	margin-block-end: var(--size-sm);
-}
-
-footer .bio {
-	flex-basis: 100%;
-	padding-inline-end: calc(var(--svg-size) + var(--size-xl));
-	margin-block-end: var(--size-title);
-}
-
-@media (width < 42rem) {
-	:root {
-		--svg-scale: 0.67;
-	}
-
-	footer .bio {
-		padding-inline-end: 0;
-	}
 }
 
 h2 {
@@ -277,11 +268,11 @@ a {
 	text-decoration-line: underline;
 	text-decoration-style: var(--line-style);
 	text-decoration-thickness: var(--line-sm);
-	text-underline-offset: 0.25em; /* move line down to sit below */
+	text-underline-offset: var(--line-offset); /* move line down to sit below */
 
 	&:focus-visible {
 		outline: var(--line-sm) var(--line-style) var(--color-accent);
-		outline-offset: 0.2em;
+		outline-offset: var(--line-offset);
 	}
 }
 
@@ -314,7 +305,7 @@ q {
 abbr[title] {
 	text-decoration: underline dotted;
 	text-decoration-thickness: var(--line-sm);
-	text-underline-offset: 0.25em;
+	text-underline-offset: var(--line-offset);
 	cursor: help;
 }
 
@@ -344,7 +335,7 @@ figure {
 	display: grid;
 	grid-template-columns: var(--size-title) 1fr;
 	margin-block: var(--size-xl);
-	margin-inline-start: 45%;
+	margin-inline-start: var(--size-xl);
 	border: var(--line-md) var(--line-style) var(--color-accent);
 
 	&::before {
@@ -376,8 +367,8 @@ figure {
 		}
 	}
 
-	@media (width < 42rem) {
-		margin-inline-start: var(--size-xl);
+	@media (width >= 42rem) {
+		margin-inline-start: 45%;
 	}
 }
 
@@ -403,7 +394,7 @@ code {
 
 article ul:not(.questions) {
 	display: grid;
-	grid-template-columns: repeat(2, 1fr);
+	grid-template-columns: 1fr;
 	gap: 0 var(--size-xl);
 	padding-inline-start: 0;
 	list-style: none;
@@ -415,24 +406,19 @@ article ul:not(.questions) {
 		border-block-start: var(--line-sm) var(--line-style) var(--color-accent);
 	}
 
-	@media (width < 42rem) {
-		grid-template-columns: 1fr;
+	@media (width >= 42rem) {
+		grid-template-columns: repeat(2, 1fr);
 	}
-}
-
-aside ul {
-	list-style-type: "– ";
-	padding-inline-start: 2ch;
 }
 
 article ol {
 	list-style-type: decimal;
-	padding-inline-start: 3ch;
+	padding-inline-start: var(--list-indent);
 }
 
 .questions {
 	list-style-type: "? ";
-	padding-inline-start: 2ch;
+	padding-inline-start: var(--list-indent);
 }
 
 /* a line between two parts of a text */
@@ -444,6 +430,11 @@ hr {
 aside {
 	margin-block-start: calc(var(--size-title) * 2);
 	border-block-start: var(--line-md) var(--line-style) var(--color-accent);
+
+	ul {
+		list-style-type: "– ";
+		padding-inline-start: var(--list-indent);
+	}
 }
 
 /*

@@ -23,22 +23,24 @@
 	}
 }
 
-.content-main p + p {
-	padding-block-start: var(--size-xl);
-	border-block-start: var(--line-sm) var(--line-style) var(--color-accent);
-}
-
-.content-main p.in-the-dark {
-	background-color: var(--color-text);
-	color: var(--color-bg);
-	padding: var(--size-xl);
-	border: var(--line-md) var(--line-style) var(--color-bg);
-
-	code {
-		border-color: var(--color-bg);
+.content-main {
+	p + p {
+		padding-block-start: var(--size-xl);
+		border-block-start: var(--line-sm) var(--line-style) var(--color-accent);
 	}
-}
 
-.content-main p.in-the-dark + p {
-	border-block-start: none;
+	p.in-the-dark {
+		background-color: var(--color-text);
+		color: var(--color-bg);
+		padding: var(--size-xl);
+		border: var(--line-md) var(--line-style) var(--color-bg);
+
+		code {
+			border-color: var(--color-bg);
+		}
+
+		+ p {
+			border-block-start: none;
+		}
+	}
 }

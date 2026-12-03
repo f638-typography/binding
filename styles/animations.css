@@ -144,32 +144,45 @@
 		.a { animation-name: svg-double-a; }
 		.b { animation-name: svg-double-b; }
 	}
-}
 
-/*
-	As per scroll driven animations link above
-	Cover the cards on homepage for an alternative representation of hover
-*/
+	/*
+		As per scroll driven animations link above
+		Cover the cards on homepage for an alternative representation of hover
+	*/
 
-@media (prefers-reduced-motion: no-preference) and (width < 42rem) {
-	.home main li a {
-		animation: cover-card linear both;
-		animation-timeline: view();
-		animation-range: cover 35% cover 65%;
-	}
+	.home {
+		main li a {
+			animation: cover-card linear both;
+			animation-timeline: view();
+			animation-range: cover 35% cover 65%;
 
-	.home .svg {
-		animation: cover-svg-shape linear both;
-		animation-timeline: scroll();
-
-		.a {
-			animation: cover-svg-a linear both;
-			animation-timeline: scroll();
+			@media (width >= 42rem) {
+				animation: none;
+			}
 		}
 
-		.b {
-			animation: cover-svg-b linear both;
+		.svg {
+			animation: cover-svg-shape linear both;
 			animation-timeline: scroll();
+
+			.a {
+				animation: cover-svg-a linear both;
+				animation-timeline: scroll();
+			}
+
+			.b {
+				animation: cover-svg-b linear both;
+				animation-timeline: scroll();
+			}
+
+			@media (width >= 42rem) {
+				animation: none;
+
+				.a,
+				.b {
+					animation: none;
+				}
+			}
 		}
 	}
 }

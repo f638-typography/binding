@@ -44,7 +44,8 @@ ol li + li {
 
 .questions {
 	background-color: var(--color-tint);
-	padding: var(--size-lg) var(--size-lg) var(--size-lg) 3.5ch;
+	padding: var(--size-lg);
+	padding-inline-start: calc(var(--list-indent) + var(--size-xs));
 	border-inline-start: var(--line-md) var(--line-style) var(--color-accent);
 
 	li + li {
