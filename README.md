@@ -17,15 +17,16 @@ Built with HTML and CSS:
 - `index.html`: homepage cover, navigation, and colophon
 - `favicon.svg`: `+` binding icon with the site colors
 - `styles/reset.css`: base CSS reset
-- `styles/common.css`: shared variables, typography, layout, and animations
+- `styles/common.css`: shared variables, typography and layout
 - `style.css`: homepage layout and hover states
+- `styles/animations.css`: all scroll-driven animations and reduced motion
 
 - `interface-writing/`: essay HTML and CSS
 - `hover-states/`: essay HTML and CSS
 - `essay-thesis/`: essay HTML and CSS
 
 
-Stylesheets load in this order: `reset`, `common`, and `style`.
+Stylesheets load in this order: `reset`, `common`, `style` and `animations`.
 
 ## Fonts
 
