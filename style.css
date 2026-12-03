@@ -177,8 +177,8 @@ body:has(.essay-thesis:hover) .svg {
 	}
 
 	.svg {
-		animation: svg-transform linear both, cover-svg-shape linear both;
-		animation-timeline: scroll(), scroll();
+		animation: cover-svg-shape linear both;
+		animation-timeline: scroll();
 
 		.a {
 			animation: cover-svg-a linear both;
