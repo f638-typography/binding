@@ -7,11 +7,15 @@
 }
 
 .hover-states {
-	--line-style: dashed;
+	--line-style: dotted;
 }
 
 .essay-thesis {
 	--line-style: double;
+}
+
+body {
+	min-block-size: 100vh;
 }
 
 main {
@@ -40,12 +44,12 @@ main li {
 		justify-content: space-between;
 		block-size: 100%;
 		min-block-size: 9rem;
-		padding: var(--size-md) 0.5rem;
+		padding: var(--size-md) calc(var(--size-sm) / 2);
 		text-decoration: none;
 		transition: background-color 0.2s ease;
 
 		&:hover {
-			background-color: #f4f4f4;
+			background-color: var(--color-tint);
 		}
 	}
 
@@ -57,7 +61,7 @@ main li {
 
 	p {
 		font-family: var(--font-mono);
-		font-size: var(--size-sm);
+		font-size: calc(var(--size-sm) * 0.9);
 		margin-block: var(--size-md) 0;
 	}
 }
@@ -81,11 +85,11 @@ main li {
 	main li {
 		a {
 			min-block-size: auto;
-			padding: var(--size-sm) 0.5rem var(--size-md);
+			padding: var(--size-sm) calc(var(--size-sm) / 2) var(--size-md);
 		}
 
 		p {
-			margin-block-start: 0.35rem;
+			margin-block-start: calc(var(--size-xs) * 0.5);
 		}
 	}
 }
@@ -133,5 +137,65 @@ body:has(.essay-thesis:hover) .svg {
 	}
 	.b {
 		transform: translateY(33%) scaleY(0.33);
+	}
+}
+
+
+/*
+	https://typography-interaction-2627.github.io/topic/advanced-css/#scroll-driven-animations
+	https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-range
+*/
+
+
+@keyframes cover-svg-shape {
+	0%, 33%, 100% { border-radius: 0; }
+	66% { border-radius: 50%; }
+}
+
+@keyframes cover-svg-a {
+	0% { transform: scaleX(0.33); }
+	33%, 66% { transform: scale(1); }
+	100% { transform: translateY(-33%) scaleY(0.33); }
+}
+
+@keyframes cover-svg-b {
+	0% { transform: scaleY(0.33); opacity: 1; }
+	33%, 66% { transform: scale(0); opacity: 0; }
+	100% { transform: translateY(33%) scaleY(0.33); opacity: 1; }
+}
+
+@keyframes cover-card {
+	0%, 100% { background-color: transparent; }
+	50% { background-color: var(--color-tint); }
+}
+
+@media (width < 42rem) {
+	main li a {
+		animation: cover-card linear both;
+		animation-timeline: view();
+		animation-range: cover 35% cover 65%;
+	}
+
+	.svg {
+		animation: svg-transform linear both, cover-svg-shape linear both;
+		animation-timeline: scroll(), scroll();
+
+		.a {
+			animation: cover-svg-a linear both;
+			animation-timeline: scroll();
+		}
+
+		.b {
+			animation: cover-svg-b linear both;
+			animation-timeline: scroll();
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	main li a,
+	.svg,
+	.svg rect {
+		animation: none;
 	}
 }

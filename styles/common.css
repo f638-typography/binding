@@ -3,7 +3,7 @@
 	https://nikitahl.com/how-to-include-font-in-css
 */
 
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Nova+Mono&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap");
 
 /*
 	- IBM Plex Mono, regular and bold, both with their italic
@@ -12,16 +12,19 @@
 :root {
 
 	--svg-size: min(33vw, 16rem);
+	--svg-scale: 0.33;
+	--svg-dock-bottom: 9vh;
 
 	--font-text: "IBM Plex Sans", sans-serif;
 	--font-header: var(--font-text);
 	--font-mono: "IBM Plex Mono", monospace;
-	--font-highlight: "Nova Mono", monospace;
 
 	/* only black and white */
-	--color-bg: white;
-	--color-text: black;
+	--color-bg: #fefefe;
+	--color-text: #1a1a1a;
 	--color-accent: var(--color-text);
+	--color-tint: #e6e6e6;
+	--color-active: #d4d4d4;
 
 	/*
 		New ideation how to set sizes
@@ -30,6 +33,7 @@
 	--size-md: 1.1rem;
 	--ratio: 1.25;
 	--size-sm: calc(var(--size-md) / var(--ratio));
+	--size-xs: calc(var(--size-sm) / var(--ratio));
 	--size-lg: calc(var(--size-md) * var(--ratio));
 	--size-xl: calc(var(--size-lg) * var(--ratio));
 
@@ -67,6 +71,10 @@
 
 	*/
 	--width-side: max(var(--size-md), (100% - var(--width-page)) / 2);
+}
+
+html {
+	scroll-behavior: smooth;
 }
 
 body {
@@ -115,12 +123,16 @@ body > header {
 	min-block-size: 21.5rem;
 	align-content: space-between;
 	padding-block: var(--size-xl) var(--size-title);
-	border-block-end: var(--line-md) var(--line-style) var(--color-accent);
+	border-block-end: var(--line-lg) var(--line-style) var(--color-accent);
 }
 
 body > footer {
+	min-block-size: 21.5rem;
+	align-content: space-between;
+	justify-content: flex-start;
+	row-gap: var(--size-sm);
 	padding-block: var(--size-title) var(--size-xl);
-	border-block-start: var(--line-md) var(--line-style) var(--color-accent);
+	border-block-start: var(--line-lg) var(--line-style) var(--color-accent);
 }
 
 /*
@@ -143,40 +155,40 @@ body > footer {
 
 	li {
 		border-block-start: var(--line-md) var(--line-style) var(--color-accent);
-	}
 
-	/* https://typography-interaction-2627.github.io/topic/box-model/#border */
-	&:first-child {
-		border-block-start: var(--line-sm) solid var(--color-accent);
+		/* https://typography-interaction-2627.github.io/topic/box-model/#border */
+		&:first-child {
+			border-block-start: var(--line-sm) solid var(--color-accent);
 
-		a {
-			padding-block-start: calc(var(--size-sm) + var(--line-md) - var(--line-sm));
+			a {
+				padding-block-start: calc(var(--size-sm) + var(--line-md) - var(--line-sm));
+			}
 		}
 	}
 
 	.interface-writing { --line-style: solid; }
-	.hover-states { --line-style: dashed; }
+	.hover-states { --line-style: dotted; }
 	.essay-thesis { --line-style: double; }
 
 	a {
 		display: block;
 		block-size: 100%;
-		padding: var(--size-sm) 0.5rem;
+		padding: var(--size-sm) calc(var(--size-sm) / 2);
 		text-decoration: none;
 		transition: background-color 0.2s ease;
 
 		&:hover {
-			background-color: #f4f4f4;
+			background-color: var(--color-tint);
 		}
 
 		&[aria-current="page"] {
-			background-color: #e6e6e6;
+			background-color: var(--color-active);
 			font-weight: var(--weight-lg);
 		}
 	}
 }
 
-@media (width < 40rem) {
+@media (width < 42rem) {
 	.binding ul {
 		grid-template-columns: repeat(2, 1fr);
 		gap: var(--size-sm) var(--size-md);
@@ -214,6 +226,12 @@ h1 {
 
 footer .author {
 	margin-block-end: var(--size-title);
+}
+
+@media (width < 42rem) {
+	:root {
+		--svg-scale: 0.67;
+	}
 }
 
 h2 {
@@ -302,7 +320,7 @@ figure {
 
 .highlight::before {
 	display: block;
-	font-family: var(--font-highlight);
+	font-family: var(--font-mono);
 	font-size: var(--size-xl);
 	text-wrap: balance;
 	text-align: end;
@@ -360,7 +378,8 @@ aside {
 	https://developer.mozilla.org/ko/docs/Web/CSS/Reference/Properties/mix-blend-mode
 	https://typography-interaction-2627.github.io/topic/advanced-css/#keyframes
 
-	calc_move_down = viewport - size_cube - (gap_top + gap_bottom or same as *2)
+	calc_dock = viewport - size_cube - gap_top - gap_dock
+	calc_land = viewport - size_cube - (gap_top + gap_bottom or same as *2)
 */
 
 @keyframes svg-transform {
@@ -368,7 +387,7 @@ aside {
 		transform: translate(0, 0) scale(1);
 	}
 	5%, 95% {
-		transform: translate(33%, calc(100vh - var(--svg-size) - var(--size-xl) * 2)) scale(0.33);
+		transform: translate(0, calc(100vh - var(--svg-size) - var(--size-xl) - var(--svg-dock-bottom))) scale(var(--svg-scale));
 	}
 	100% {
 		transform: translate(0, calc(100vh - var(--svg-size) - var(--size-xl) * 2)) scale(1);
@@ -397,7 +416,7 @@ aside {
 .highlight::before {
 	animation: scroll-svg linear both;
 	animation-timeline: view();
-	animation-range: entry var(--size-xl) contain calc(var(--size-xl) + var(--svg-size) * 0.33);
+	animation-range: entry var(--svg-dock-bottom) cover 50%;
 }
 
 /*
@@ -413,9 +432,7 @@ aside {
 	mix-blend-mode: difference;
 	overflow: hidden;
 	transition: transform 0.3s ease, border-radius 0.3s ease;
-	transform-origin: bottom ;
-	animation: svg-transform linear both;
-    animation-timeline: scroll();
+	transform-origin: right bottom;
 
 	rect {
 		fill: white; /* Adding fill white to "reverse" the blende mode from difference*/
@@ -423,9 +440,19 @@ aside {
 	}
 }
 
+body:has(footer) .svg {
+	animation: svg-transform linear both;
+	animation-timeline: scroll();
+}
+
 @media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
 	.svg,
-	.svg rect {
+	.svg rect,
+	.highlight::before {
 		transition: none;
 		animation: none;
 	}
